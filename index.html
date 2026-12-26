@@ -1,0 +1,3559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1630">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>THE ART OF UNFINISHED GOODBYES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  /* ========== RESET & VARIABLES ========== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    /* Desk & atmosphere */
+    --desk-bg-1: #1c130d;
+    --desk-bg-2: #2b1d14;
+    --desk-bg-3: #120c08;
+    --lamp-glow: rgba(255, 214, 152, 0.21);
+    --lamp-mid: rgba(230, 174, 102, 0.08);
+
+    /* Classic navy blue cloth cover & rich gold foil */
+    --cloth-base: #0d1e42;
+    --cloth-deep: #061128;
+    --cloth-light: #183160;
+    --cloth-edge: #091633;
+    --gold-1: #efd176;
+    --gold-2: #d4af37;
+    --gold-3: #faebb2;
+    --gold-muted: rgba(232, 198, 98, 0.58);
+
+    /* Cream paper & ink */
+    --paper-base: #f6efe2;
+    --paper-edge: #e9decb;
+    --paper-deep: #ddd0b7;
+    --paper-stack-a: #efe6d5;
+    --paper-stack-b: #d6c8ae;
+    --paper-stack-c: #c4b496;
+    --ink: #241d17;
+    --ink-soft: #4e4237;
+    --ink-muted: #7a6a59;
+    --ink-accent: #18364a;
+    --dropcap-color: #163347;
+    --rule-color: rgba(110, 88, 60, 0.28);
+    --drawing-color: rgba(24, 54, 74, 0.58);
+    --ribbon-color: #7d2531;
+    --ribbon-edge: #a33845;
+    --ribbon-gold: rgba(228, 199, 123, 0.55);
+
+    /* UI chrome */
+    --ui-bg: rgba(20, 15, 11, 0.72);
+    --ui-border: rgba(228, 199, 123, 0.2);
+    --ui-text: #efe5d1;
+    --ui-text-muted: rgba(239, 229, 209, 0.62);
+    --ui-accent: #d9b972;
+    --ui-hover: rgba(228, 199, 123, 0.14);
+
+    /* Typography */
+    --font-serif: 'EB Garamond', 'Garamond', 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+    --font-display: 'Cormorant Garamond', 'EB Garamond', 'Garamond', 'Georgia', serif;
+
+    /* Live book sizing (updated by JS) */
+    --page-w: 440px;
+    --page-h: 620px;
+    --font-size: 16.5px;
+    --line-height: 1.56;
+    --pad-top: 52px;
+    --pad-bottom: 48px;
+    --pad-outer: 46px;
+    --pad-inner: 50px;
+    --stack-left: 4px;
+    --stack-right: 22px;
+    --spine-w: 14px;
+    --board-pad: 9px;
+    --cover-perspective: 2200px;
+    --paper-grain-opacity: 0.28;
+  }
+
+  /* Night reading mode: calm, low-glare warm dusk parchment */
+  body.night-mode {
+    --desk-bg-1: #0c0a09;
+    --desk-bg-2: #15110d;
+    --desk-bg-3: #070504;
+    --lamp-glow: rgba(232, 168, 92, 0.11);
+    --lamp-mid: rgba(180, 120, 62, 0.045);
+
+    --cloth-base: #091530;
+    --cloth-deep: #040b1c;
+    --cloth-light: #12264e;
+    --cloth-edge: #060f24;
+
+    --paper-base: #1f1b18;
+    --paper-edge: #181411;
+    --paper-deep: #120f0d;
+    --paper-stack-a: #383028;
+    --paper-stack-b: #251f1a;
+    --paper-stack-c: #1a1512;
+    --ink: #d9cbb5;
+    --ink-soft: #b8a891;
+    --ink-muted: #8a7b67;
+    --ink-accent: #c9ab6b;
+    --dropcap-color: #d6b672;
+    --rule-color: rgba(214, 182, 114, 0.22);
+    --drawing-color: rgba(214, 182, 114, 0.5);
+    --paper-grain-opacity: 0.16;
+  }
+
+  html, body {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: var(--font-serif);
+    color: var(--ink);
+    background: var(--desk-bg-3);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  /* ========== WOODEN DESK & LAMP ATMOSPHERE ========== */
+  .desk {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background:
+      /* Soft lamp light pool */
+      radial-gradient(ellipse 68% 62% at 38% 24%, var(--lamp-glow) 0%, var(--lamp-mid) 40%, transparent 74%),
+      /* Subtle lower ambient bounce */
+      radial-gradient(ellipse 80% 55% at 55% 60%, rgba(160, 108, 62, 0.06) 0%, transparent 70%),
+      /* Wood plank seams */
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18) 0px,
+        rgba(0, 0, 0, 0.18) 1.5px,
+        transparent 1.5px,
+        transparent 138px
+      ),
+      /* Fine horizontal wood grain */
+      repeating-linear-gradient(
+        1.2deg,
+        rgba(255, 200, 145, 0.018) 0px,
+        rgba(0, 0, 0, 0.045) 3px,
+        rgba(255, 195, 130, 0.012) 7px,
+        rgba(0, 0, 0, 0.025) 11px
+      ),
+      /* Broad walnut tone variation */
+      repeating-linear-gradient(
+        0deg,
+        rgba(56, 35, 22, 0.32) 0px,
+        rgba(24, 15, 9, 0.25) 68px,
+        rgba(46, 28, 17, 0.28) 138px
+      ),
+      radial-gradient(ellipse 100% 100% at 50% 45%, var(--desk-bg-2) 0%, var(--desk-bg-1) 58%, var(--desk-bg-3) 100%);
+    transition: background 0.6s ease;
+  }
+
+  .desk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 95% 90% at 50% 48%, transparent 45%, rgba(0, 0, 0, 0.62) 100%);
+  }
+
+  /* Organic desk grain overlay */
+  .desk-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.11;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.28' numOctaves='3' seed='7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    background-size: 480px 180px;
+  }
+
+  /* Subtle warm corner dust glow */
+  .lamp-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 18% 8%, rgba(255, 224, 168, 0.12), transparent 44%);
+    transition: opacity 0.6s ease;
+  }
+  body.night-mode .lamp-vignette { opacity: 0.45; }
+
+  /* ========== STAGE & BOOK WRAPPER ========== */
+  .stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 20px calc(68px + env(safe-area-inset-bottom, 0px));
+    perspective: var(--cover-perspective);
+    overflow: hidden;
+  }
+
+  .book-scene {
+    position: relative;
+    width: calc(var(--page-w) * 2 + var(--board-pad) * 2);
+    height: calc(var(--page-h) + var(--board-pad) * 2);
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.28, 0.14, 0.18, 1);
+    will-change: transform;
+  }
+
+  /* Single-page phone mode */
+  body.single-mode .book-scene {
+    width: calc(var(--page-w) + var(--board-pad) * 2);
+  }
+
+  /* Closed front: center the right half visually on desktop */
+  body:not(.single-mode) .book-scene.state-closed-front {
+    transform: translateX(calc(var(--page-w) * -0.5 - var(--board-pad) * 0.5));
+  }
+  body:not(.single-mode) .book-scene.state-closed-back {
+    transform: translateX(calc(var(--page-w) * 0.5 + var(--board-pad) * 0.5));
+  }
+
+  /* Soft desk drop shadow under the whole book */
+  .book-shadow {
+    position: absolute;
+    top: 10px;
+    bottom: -18px;
+    left: -14px;
+    right: -14px;
+    border-radius: 10px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.42) 60%, transparent 80%);
+    filter: blur(18px);
+    transform: translateZ(-2px);
+    transition: left 0.9s cubic-bezier(0.28, 0.14, 0.18, 1), right 0.9s cubic-bezier(0.28, 0.14, 0.18, 1), opacity 0.6s ease;
+    pointer-events: none;
+  }
+  body:not(.single-mode) .book-scene.state-closed-front .book-shadow {
+    left: calc(var(--page-w) - 10px);
+    right: -20px;
+  }
+  body:not(.single-mode) .book-scene.state-closed-back .book-shadow {
+    left: -20px;
+    right: calc(var(--page-w) - 10px);
+  }
+
+  /* ========== HARDCOVER BOARDS (BACKING) ========== */
+  .cloth-texture {
+    background-color: var(--cloth-base);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.14'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px),
+      radial-gradient(ellipse 90% 80% at 35% 22%, var(--cloth-light) 0%, var(--cloth-base) 56%, var(--cloth-deep) 100%);
+  }
+
+  /* Base hardcover backing behind the open spread */
+  .book-boards {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    transform: translateZ(-3px);
+    box-shadow:
+      0 20px 55px rgba(0, 0, 0, 0.58),
+      0 5px 14px rgba(0, 0, 0, 0.44),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.5s ease, clip-path 0.85s cubic-bezier(0.28, 0.14, 0.18, 1);
+  }
+
+  /* Leather-cloth spine bridge visible behind open spread */
+  .book-boards::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: 50%;
+    width: 34px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0.35) 0%,
+      rgba(255,255,255,0.05) 18%,
+      rgba(0,0,0,0.4) 50%,
+      rgba(255,255,255,0.04) 82%,
+      rgba(0,0,0,0.35) 100%);
+    pointer-events: none;
+    border-radius: 2px;
+  }
+  body.single-mode .book-boards::before {
+    left: 0;
+    width: 14px;
+    transform: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.06) 55%, rgba(0,0,0,0.22));
+  }
+
+  .book-scene.state-closed-front .book-boards {
+    opacity: 0;
+  }
+  .book-scene.state-closed-back .book-boards {
+    opacity: 0;
+  }
+
+  /* Thick closed-book right fore-edge page block */
+  .closed-fore-edge {
+    position: absolute;
+    top: calc(var(--board-pad) + 2px);
+    bottom: calc(var(--board-pad) + 2px);
+    left: calc(100% - 6px);
+    width: 18px;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.18) 0%, transparent 6%, transparent 94%, rgba(0,0,0,0.24) 100%),
+      linear-gradient(90deg, rgba(0,0,0,0.14) 0%, rgba(255,255,255,0.12) 45%, rgba(0,0,0,0.18) 100%),
+      repeating-linear-gradient(
+        90deg,
+        var(--paper-stack-a) 0px,
+        var(--paper-stack-a) 1.5px,
+        var(--paper-stack-b) 1.5px,
+        var(--paper-stack-c) 2.5px
+      );
+    transform-origin: left center;
+    transform: translateZ(-2px) rotateY(72deg);
+    border-radius: 0 2px 2px 0;
+    box-shadow: inset 3px 0 6px rgba(0,0,0,0.22);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .book-scene.state-closed-front .closed-fore-edge {
+    opacity: 1;
+    transition-delay: 0.45s;
+  }
+
+  /* ========== OPEN SPREAD INTERIOR ========== */
+  .spread-wrap {
+    position: absolute;
+    top: var(--board-pad);
+    bottom: var(--board-pad);
+    left: var(--board-pad);
+    right: var(--board-pad);
+    display: flex;
+    border-radius: 2px;
+    overflow: visible;
+    transform-style: flat;
+    transform: translateZ(0px);
+    z-index: 5;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+  }
+  /* Hide the inner pages cleanly while the hardcover is shut */
+  .book-scene.state-closed-front .spread-wrap,
+  .book-scene.state-closed-back .spread-wrap {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.9s;
+    pointer-events: none;
+  }
+  .book-scene.state-closed-front .spread-wrap .page-slot-left,
+  .book-scene.state-closed-back .spread-wrap .page-slot-right {
+    opacity: 0;
+  }
+
+  /* Dynamic stacked page edges shifting as you read */
+  .page-stack {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateZ(-1px);
+    transition: width 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-radius: 1px;
+  }
+  .page-stack-left {
+    left: calc(-1 * var(--stack-left));
+    width: var(--stack-left);
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.16) 0%, transparent 5%, transparent 95%, rgba(0,0,0,0.22) 100%),
+      linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 55%, rgba(0,0,0,0.12) 100%),
+      repeating-linear-gradient(
+        90deg,
+        var(--paper-stack-a) 0px,
+        var(--paper-stack-a) 1.5px,
+        var(--paper-stack-b) 1.5px,
+        var(--paper-stack-c) 2.5px
+      );
+    box-shadow: -3px 2px 6px rgba(0,0,0,0.34);
+  }
+  .page-stack-right {
+    right: calc(-1 * var(--stack-right));
+    width: var(--stack-right);
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.16) 0%, transparent 5%, transparent 95%, rgba(0,0,0,0.22) 100%),
+      linear-gradient(270deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 55%, rgba(0,0,0,0.12) 100%),
+      repeating-linear-gradient(
+        90deg,
+        var(--paper-stack-c) 0px,
+        var(--paper-stack-b) 1px,
+        var(--paper-stack-a) 1px,
+        var(--paper-stack-a) 2.5px
+      );
+    box-shadow: 3px 2px 6px rgba(0,0,0,0.34);
+  }
+  body.single-mode .page-stack-left { display: none; }
+  .book-scene.state-closed-front .page-stack,
+  .book-scene.state-closed-back .page-stack {
+    opacity: 0;
+  }
+
+  /* Silk Ribbon Bookmark */
+  .silk-ribbon {
+    position: absolute;
+    left: calc(50% + 18px);
+    bottom: -36px;
+    width: 14px;
+    height: 44px;
+    z-index: 4;
+    pointer-events: none;
+    transform-origin: top center;
+    transition: height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease, transform 0.5s ease;
+    filter: drop-shadow(0 4px 5px rgba(0,0,0,0.45));
+    opacity: 0.72;
+  }
+  body.single-mode .silk-ribbon {
+    left: 22px;
+  }
+  .silk-ribbon.bookmarked {
+    height: 58px;
+    opacity: 1;
+    transform: rotate(-1.5deg);
+  }
+  .silk-ribbon::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #5d1822 0%, var(--ribbon-edge) 38%, var(--ribbon-color) 70%, #52131b 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  }
+  .silk-ribbon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 20%;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: var(--ribbon-gold);
+    opacity: 0.65;
+  }
+  .book-scene.state-closed-front .silk-ribbon,
+  .book-scene.state-closed-back .silk-ribbon {
+    opacity: 0.85;
+  }
+  body:not(.single-mode) .book-scene.state-closed-front .silk-ribbon {
+    left: calc(75% - 6px);
+  }
+  body:not(.single-mode) .book-scene.state-closed-back .silk-ribbon {
+    left: calc(25% - 6px);
+  }
+
+  /* Ribbon marker resting on top of the bookmarked open page */
+  .page-bookmark-flag {
+    position: absolute;
+    top: -1px;
+    right: 22px;
+    width: 14px;
+    height: 36px;
+    z-index: 12;
+    pointer-events: none;
+    background: linear-gradient(90deg, #5d1822 0%, var(--ribbon-edge) 40%, var(--ribbon-color) 72%, #52131b 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.32));
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .page-bookmark-flag.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .page-slot-left .page-bookmark-flag {
+    right: auto;
+    left: 22px;
+  }
+
+  /* ========== INDIVIDUAL PAGE SURFACES ========== */
+  .page-slot {
+    position: relative;
+    width: var(--page-w);
+    height: var(--page-h);
+    overflow: hidden;
+    flex-shrink: 0;
+    z-index: 2;
+    background: var(--paper-base);
+  }
+  body.single-mode .page-slot-left { display: none; }
+
+  .page-surface {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--paper-base);
+    overflow: hidden;
+    color: var(--ink);
+  }
+
+  /* Cotton rag paper grain texture */
+  .page-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    opacity: var(--paper-grain-opacity);
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 260px 260px;
+  }
+  body.night-mode .page-surface::before {
+    mix-blend-mode: soft-light;
+  }
+
+  /* Subtle curvature shading & spine gutter */
+  .page-surface.side-left {
+    background-image: linear-gradient(
+      90deg,
+      var(--paper-deep) 0%,
+      var(--paper-base) 5.5%,
+      var(--paper-base) 78%,
+      var(--paper-edge) 92%,
+      rgba(0,0,0,0.16) 100%
+    );
+  }
+  .page-surface.side-right {
+    background-image: linear-gradient(
+      270deg,
+      var(--paper-deep) 0%,
+      var(--paper-base) 5.5%,
+      var(--paper-base) 78%,
+      var(--paper-edge) 92%,
+      rgba(0,0,0,0.16) 100%
+    );
+  }
+  body.single-mode .page-surface.side-right {
+    background-image: linear-gradient(
+      90deg,
+      rgba(0,0,0,0.14) 0%,
+      var(--paper-edge) 3%,
+      var(--paper-base) 9%,
+      var(--paper-base) 95%,
+      var(--paper-deep) 100%
+    );
+  }
+
+  body.night-mode .page-surface.side-left {
+    background-image: linear-gradient(
+      90deg,
+      #14110f 0%,
+      var(--paper-base) 6%,
+      var(--paper-base) 80%,
+      #15120f 94%,
+      rgba(0,0,0,0.48) 100%
+    );
+  }
+  body.night-mode .page-surface.side-right {
+    background-image: linear-gradient(
+      270deg,
+      #14110f 0%,
+      var(--paper-base) 6%,
+      var(--paper-base) 80%,
+      #15120f 94%,
+      rgba(0,0,0,0.48) 100%
+    );
+  }
+
+  /* Center binding crease */
+  .spine-crease {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 44px;
+    transform: translateX(-50%);
+    z-index: 6;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(20, 13, 6, 0.06) 24%,
+      rgba(20, 13, 6, 0.19) 46%,
+      rgba(10, 6, 2, 0.34) 50%,
+      rgba(20, 13, 6, 0.18) 54%,
+      rgba(20, 13, 6, 0.05) 76%,
+      transparent 100%
+    );
+  }
+  body.single-mode .spine-crease {
+    left: 0;
+    width: 18px;
+    transform: none;
+    background: linear-gradient(90deg, rgba(10, 6, 2, 0.28) 0%, rgba(20, 13, 6, 0.08) 45%, transparent 100%);
+  }
+  body.night-mode .spine-crease {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.18) 25%,
+      rgba(0, 0, 0, 0.42) 47%,
+      rgba(0, 0, 0, 0.62) 50%,
+      rgba(0, 0, 0, 0.4) 53%,
+      rgba(0, 0, 0, 0.16) 75%,
+      transparent 100%
+    );
+  }
+
+  /* Inside Cover Endpaper */
+  .page-surface.endpaper {
+    background-color: var(--cloth-deep);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='e'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45 0.08' numOctaves='3' seed='9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23e)' opacity='0.18'/%3E%3C/svg%3E"),
+      linear-gradient(145deg, #0d1e42 0%, #061128 60%, #040b1a 100%);
+  }
+  .page-surface.endpaper::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(228, 199, 123, 0.14);
+    pointer-events: none;
+  }
+
+  /* ========== RUNNING HEADER & PAGE NUMBER ========== */
+  .page-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-header {
+    height: var(--pad-top);
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 12px;
+    padding-left: var(--pad-outer);
+    padding-right: var(--pad-outer);
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .page-surface.side-left .page-header {
+    padding-left: var(--pad-outer);
+    padding-right: var(--pad-inner);
+  }
+  .page-surface.side-right .page-header {
+    padding-left: var(--pad-inner);
+    padding-right: var(--pad-outer);
+  }
+
+  .page-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    font-family: var(--font-serif);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--ink);
+  }
+  .page-surface.side-left .page-body {
+    padding-left: var(--pad-outer);
+    padding-right: var(--pad-inner);
+  }
+  .page-surface.side-right .page-body {
+    padding-left: var(--pad-inner);
+    padding-right: var(--pad-outer);
+  }
+  body.single-mode .page-surface .page-body {
+    padding-left: var(--pad-outer);
+    padding-right: var(--pad-outer);
+  }
+
+  .page-footer {
+    height: var(--pad-bottom);
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12px;
+    font-family: var(--font-serif);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  /* ========== LITERARY TEXT STYLING ========== */
+  .story-block {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .chapter-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.38em;
+    line-height: 1.24;
+    letter-spacing: 0.025em;
+    color: var(--ink-accent);
+    text-align: center;
+    margin-top: 0.4em;
+    margin-bottom: 1.05em;
+    padding-bottom: 0.55em;
+    border-bottom: 1px solid var(--rule-color);
+    white-space: pre-wrap;
+  }
+  .chapter-heading.note-heading {
+    letter-spacing: 0.16em;
+    font-size: 1.18em;
+  }
+
+  .story-p {
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    margin-bottom: 0.46em;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .story-p:last-child {
+    margin-bottom: 0;
+  }
+  .story-p.split-end {
+    text-align-last: justify;
+  }
+  .story-p.continued {
+    text-indent: 0;
+  }
+  .story-p.part-end-marker {
+    text-align: center;
+    text-align-last: center;
+    font-family: var(--font-display);
+    font-size: 1.08em;
+    letter-spacing: 0.14em;
+    margin-top: 1.0em;
+    margin-bottom: 0.65em;
+    padding-top: 0.6em;
+    border-top: 1px solid var(--rule-color);
+    color: var(--ink-accent);
+  }
+  .story-p.drop-cap::first-letter {
+    font-family: var(--font-display);
+    float: left;
+    font-size: 2.85em;
+    line-height: 0.78;
+    font-weight: 500;
+    padding-top: 0.06em;
+    padding-right: 0.12em;
+    padding-bottom: 0;
+    color: var(--dropcap-color);
+  }
+  .story-p strong { font-weight: 700; }
+  .story-p em { font-style: italic; }
+
+  /* ========== SPECIAL PAGES: TITLE, TAGLINE, DIVIDERS, TOC ========== */
+  .special-center {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .title-page-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.92em;
+    line-height: 1.24;
+    letter-spacing: 0.13em;
+    color: var(--ink-accent);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ornament-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 112px;
+    margin: 22px auto;
+  }
+  .ornament-rule span {
+    flex: 1;
+    height: 1px;
+    background: var(--rule-color);
+  }
+  .ornament-pearl {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 32%, #fffdf8 0%, #ebe1ce 45%, #b9a787 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+  body.night-mode .ornament-pearl {
+    background: radial-gradient(circle at 35% 32%, #f4ebd8 0%, #c8b691 50%, #7d6a49 100%);
+  }
+
+  .title-page-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.12em;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+
+  .title-page-author {
+    margin-top: 28px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.06em;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+  }
+
+  .tagline-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.32em;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    max-width: 24ch;
+  }
+
+  /* Part Divider Pages */
+  .part-divider-drawing {
+    width: 124px;
+    height: 104px;
+    margin-bottom: 24px;
+    color: var(--drawing-color);
+    opacity: 0.92;
+  }
+  .part-divider-drawing svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .part-divider-label {
+    font-family: var(--font-display);
+    font-size: 1.05em;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+  }
+  .part-divider-title {
+    font-family: var(--font-display);
+    font-size: 1.56em;
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: 0.04em;
+    color: var(--ink-accent);
+    max-width: 24ch;
+    white-space: pre-wrap;
+    text-wrap: balance;
+  }
+  .part-divider-title strong { font-weight: 600; }
+
+  /* Table of Contents on Page */
+  .toc-page-heading {
+    font-family: var(--font-display);
+    font-size: 1.24em;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink-accent);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule-color);
+  }
+  .toc-part-row {
+    font-family: var(--font-display);
+    font-size: 0.88em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink-accent);
+    margin-top: 10px;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    padding: 2px 0;
+    transition: color 0.2s ease;
+    white-space: pre-wrap;
+  }
+  .toc-part-row:first-child { margin-top: 0; }
+  .toc-part-row:hover { color: var(--gold-2); }
+  .toc-entry-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-serif);
+    font-size: 0.86em;
+    line-height: 1.48;
+    text-align: left;
+    padding: 1.5px 0 1.5px 10px;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .toc-entry-row:hover {
+    color: var(--ink-accent);
+    transform: translateX(2px);
+  }
+  .toc-entry-title {
+    white-space: pre-wrap;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toc-leader {
+    flex: 1;
+    min-width: 14px;
+    border-bottom: 1px dotted var(--rule-color);
+    transform: translateY(-3px);
+  }
+  .toc-entry-pg {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.92em;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  /* ========== 3D FRONT & BACK COVERS ========== */
+  .cover-leaf {
+    position: absolute;
+    top: 0;
+    width: calc(var(--page-w) + var(--board-pad));
+    height: calc(var(--page-h) + var(--board-pad) * 2);
+    transform-style: preserve-3d;
+    transition: transform 0.95s cubic-bezier(0.32, 0.12, 0.16, 1), opacity 0.25s ease;
+    cursor: pointer;
+    z-index: 25;
+  }
+
+  .front-cover-leaf {
+    left: 50%;
+    transform-origin: left center;
+    transform: translateZ(2px) rotateY(0deg);
+  }
+  body.single-mode .front-cover-leaf {
+    left: 0;
+    width: calc(var(--page-w) + var(--board-pad) * 2);
+  }
+  .book-scene.state-open .front-cover-leaf,
+  .book-scene.state-closed-back .front-cover-leaf {
+    transform: translateZ(2px) rotateY(-180deg);
+    pointer-events: none;
+  }
+  .book-scene.state-open .front-cover-leaf {
+    z-index: 0;
+    opacity: 0;
+    transition: transform 0.95s cubic-bezier(0.32, 0.12, 0.16, 1), opacity 0.15s ease 0.8s;
+  }
+
+  .back-cover-leaf {
+    left: 0;
+    transform-origin: right center;
+    transform: translateZ(2px) rotateY(180deg);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+  }
+  body.single-mode .back-cover-leaf {
+    width: calc(var(--page-w) + var(--board-pad) * 2);
+  }
+  .book-scene.state-closed-back .back-cover-leaf {
+    transform: translateZ(2px) rotateY(0deg);
+    pointer-events: auto;
+    opacity: 1;
+    z-index: 25;
+    transition: transform 0.95s cubic-bezier(0.32, 0.12, 0.16, 1), opacity 0.15s ease 0s;
+  }
+
+  .cover-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 3px 8px 8px 3px;
+    overflow: hidden;
+  }
+  .back-cover-leaf .cover-face-outer {
+    border-radius: 8px 3px 3px 8px;
+  }
+
+  .cover-face-outer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 46px 38px;
+    box-shadow:
+      0 26px 65px rgba(0, 0, 0, 0.65),
+      0 8px 22px rgba(0, 0, 0, 0.48),
+      inset 14px 0 24px rgba(0, 0, 0, 0.36),
+      inset 2px 0 0 rgba(255, 255, 255, 0.08),
+      inset -2px 0 3px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Spine hinge ridge on front cover */
+  .front-cover-leaf .cover-face-outer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 22px;
+    width: 3px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.09), rgba(0,0,0,0.22));
+    pointer-events: none;
+  }
+  /* Back cover hinge ridge */
+  .back-cover-leaf .cover-face-outer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 22px;
+    width: 3px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.22), rgba(255,255,255,0.08), rgba(0,0,0,0.45));
+    pointer-events: none;
+  }
+
+  /* Inner face (navy blue endpaper while swinging open) */
+  .cover-face-inner {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #0d1e42 0%, #061128 100%);
+    box-shadow: inset -12px 0 24px rgba(0, 0, 0, 0.35);
+    border-radius: 8px 3px 3px 8px;
+  }
+
+  /* Double gold foil debossed border on cloth covers */
+  .cover-frame {
+    position: absolute;
+    inset: 22px 22px 22px 34px;
+    border: 1px solid var(--gold-muted);
+    pointer-events: none;
+  }
+  .cover-frame::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 0.75px solid rgba(217, 185, 114, 0.28);
+  }
+  .back-cover-leaf .cover-frame {
+    inset: 22px 34px 22px 22px;
+  }
+
+  /* Subtle gold foil corner flourishes */
+  .cover-title-block {
+    position: relative;
+    z-index: 2;
+    padding-left: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gold-foil {
+    background: linear-gradient(160deg, var(--gold-3) 0%, var(--gold-1) 28%, var(--gold-2) 64%, #f4da84 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.72));
+  }
+
+  .cover-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.42rem, 2.9vw, 2.42rem);
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .cover-title span { display: block; }
+
+  .cover-rule {
+    width: 68px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-1), transparent);
+    margin: 22px 0 18px;
+    opacity: 0.85;
+  }
+
+  .cover-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(0.92rem, 1.3vw, 1.15rem);
+    letter-spacing: 0.14em;
+    color: #ecd07c;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  }
+
+  .cover-author {
+    margin-top: 22px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(0.82rem, 1.1vw, 1.02rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #efd482;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Realistic lustrous single pearl on the cover */
+  .cover-pearl-wrap {
+    margin-top: 30px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-pearl-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0.75px solid rgba(228, 199, 123, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 18px rgba(244, 232, 200, 0.08);
+  }
+  .cover-pearl {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, #ffffff 0%, #faf6ee 18%, #e6dfd2 46%, #c6bdb0 72%, #8e867c 100%);
+    box-shadow:
+      0 5px 12px rgba(0, 0, 0, 0.65),
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      inset -2px -3px 5px rgba(105, 118, 134, 0.45),
+      inset 1px 2px 3px rgba(255, 255, 255, 0.85);
+    position: relative;
+  }
+  .cover-pearl::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    transform: rotate(-28deg);
+    filter: blur(0.4px);
+  }
+
+  .cover-open-hint {
+    position: absolute;
+    bottom: 34px;
+    left: 12px;
+    right: 0;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(228, 199, 123, 0.58);
+    transition: opacity 0.4s ease, color 0.3s ease;
+  }
+  .cover-leaf:hover .cover-open-hint {
+    color: rgba(243, 223, 176, 0.92);
+  }
+
+  /* Spine strip on closed cover */
+  .closed-spine-edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 16px;
+    border-radius: 4px 0 0 4px;
+    background: linear-gradient(90deg, #040b1c 0%, #152b58 42%, #081533 82%, #040b1a 100%);
+    pointer-events: none;
+  }
+
+  /* ========== REALISTIC PAGE-CURL OVERLAY LAYER ========== */
+  .curl-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    overflow: visible;
+  }
+
+  /* Under-page revealed inside the peeled triangle */
+  .curl-under {
+    position: absolute;
+    top: 0;
+    width: var(--page-w);
+    height: var(--page-h);
+    overflow: hidden;
+    background: var(--paper-base);
+    z-index: 16;
+  }
+  /* Dynamic shadow cast onto the revealed page by the curling leaf */
+  .curl-under-shadow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 17;
+  }
+
+  /* Turning sheet reverse (backside) */
+  .curl-back-clip {
+    position: absolute;
+    top: 0;
+    width: var(--page-w);
+    height: var(--page-h);
+    overflow: hidden;
+    transform-origin: 0 0;
+    z-index: 18;
+    filter: drop-shadow(-3px 6px 16px rgba(10, 6, 2, 0.36));
+  }
+  .curl-back-shadow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 19;
+  }
+
+  /* Flat front sheet crease shadow right beside the fold */
+  .curl-front-shadow {
+    position: absolute;
+    top: 0;
+    width: var(--page-w);
+    height: var(--page-h);
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  /* Interactive corner hit zones & subtle hover lift */
+  .hit-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 48%;
+    z-index: 14;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .hit-zone-left { left: 0; }
+  .hit-zone-right { right: 0; }
+  body.single-mode .hit-zone-left { width: 32%; }
+  body.single-mode .hit-zone-right { width: 68%; }
+
+  /* Subtle corner dog-ear hint on hover (desktop) */
+  .corner-peel {
+    position: absolute;
+    bottom: 0;
+    width: 42px;
+    height: 42px;
+    z-index: 13;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .corner-peel-right {
+    right: 0;
+    background: linear-gradient(135deg, transparent 48%, rgba(0,0,0,0.14) 50%, var(--paper-edge) 52%, var(--paper-base) 100%);
+    box-shadow: -3px -3px 8px rgba(0,0,0,0.12);
+    transform-origin: bottom right;
+  }
+  .corner-peel-left {
+    left: 0;
+    background: linear-gradient(225deg, transparent 48%, rgba(0,0,0,0.14) 50%, var(--paper-edge) 52%, var(--paper-base) 100%);
+    box-shadow: 3px -3px 8px rgba(0,0,0,0.12);
+    transform-origin: bottom left;
+  }
+  .corner-peel.show { opacity: 1; }
+
+  /* ========== QUIET READING TOOLBAR ========== */
+  .toolbar {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    color: var(--ui-text);
+    max-width: calc(100vw - 20px);
+    transition: opacity 0.4s ease;
+  }
+
+  .tb-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ui-text);
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    height: 32px;
+    padding: 0 9px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .tb-btn:hover { background: var(--ui-hover); color: var(--gold-3); }
+  .tb-btn:active { transform: scale(0.96); }
+  .tb-btn[aria-pressed="true"] { color: var(--ui-accent); background: rgba(228, 199, 123, 0.14); }
+  .tb-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+  .tb-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .tb-btn.bookmarked svg { fill: var(--ribbon-edge); stroke: var(--ribbon-edge); }
+
+  .tb-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--ui-border);
+    margin: 0 3px;
+    flex-shrink: 0;
+  }
+
+  .tb-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ui-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tb-progress-track {
+    width: 58px;
+    height: 2px;
+    background: rgba(239, 229, 209, 0.18);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .tb-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-2), var(--gold-3));
+    transition: width 0.35s ease;
+  }
+
+  .tb-font-label {
+    font-family: var(--font-serif);
+    font-size: 12.5px;
+    min-width: 24px;
+    text-align: center;
+    color: var(--ui-text);
+  }
+
+  /* Resume bookmark subtle pill */
+  .bookmark-toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--ui-text);
+    font-family: var(--font-serif);
+    font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .bookmark-toast.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .bookmark-toast button {
+    border: none;
+    background: transparent;
+    color: var(--ui-accent);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .bookmark-toast button.dismiss { color: var(--ui-text-muted); font-size: 14px; }
+
+  /* Sound popover */
+  .sound-popover {
+    position: fixed;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    right: max(14px, calc(50% - 260px));
+    z-index: 45;
+    width: 210px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(20, 15, 11, 0.9);
+    border: 1px solid var(--ui-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.52);
+    color: var(--ui-text);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sound-popover.open { display: flex; }
+  .sound-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    letter-spacing: 0.06em;
+  }
+  .toggle-switch {
+    position: relative;
+    width: 34px;
+    height: 19px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    flex-shrink: 0;
+  }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 2.5px;
+    left: 2.5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #efe5d1;
+    transition: transform 0.25s ease;
+  }
+  .toggle-switch[aria-checked="true"] {
+    background: var(--gold-2);
+  }
+  .toggle-switch[aria-checked="true"]::after {
+    transform: translateX(15px);
+  }
+
+  /* ========== CONTENTS DRAWER ========== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .toc-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 55;
+    width: min(350px, 88vw);
+    background: var(--paper-base);
+    color: var(--ink);
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.5);
+    transform: translateX(-100%);
+    transition: transform 0.36s cubic-bezier(0.24, 0.14, 0.16, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .toc-drawer.open { transform: translateX(0); }
+  .toc-drawer-header {
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid var(--rule-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toc-drawer-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+  }
+  .toc-close {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+  .toc-close:hover { color: var(--ink-accent); }
+  .toc-drawer-quick {
+    display: flex;
+    gap: 8px;
+    padding: 10px 22px;
+    border-bottom: 1px solid var(--rule-color);
+  }
+  .toc-quick-btn {
+    border: 1px solid var(--rule-color);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .toc-quick-btn:hover { border-color: var(--ink-accent); color: var(--ink-accent); }
+  .toc-drawer-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 22px 28px;
+  }
+  .toc-drawer-list .toc-entry-row.active {
+    color: var(--ink-accent);
+    font-weight: 600;
+  }
+
+  /* Off-screen DOM measurement sandbox */
+  #measure-host {
+    position: fixed;
+    left: -99999px;
+    top: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Tiny mobile font scaling so single-page title always fits cleanly */
+  body.single-mode .title-page-title {
+    font-size: 1.48em;
+    letter-spacing: 0.09em;
+  }
+  body.single-mode .cover-face-outer {
+    padding: 36px 24px;
+  }
+  body.single-mode .cover-frame {
+    inset: 16px 16px 16px 26px;
+  }
+  body.single-mode .cover-title-block {
+    padding-left: 8px;
+  }
+  /* Mobile compact toolbar & popover */
+  @media (max-width: 680px) {
+    .stage { padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(62px + env(safe-area-inset-bottom, 0px)); }
+    .tb-label { display: none; }
+    .tb-progress-track { width: 28px; }
+    .toolbar { padding: 5px 6px; gap: 1px; }
+    .tb-btn { padding: 0 6px; height: 32px; font-size: 12.5px; }
+    .tb-progress { padding: 0 3px; font-size: 11px; gap: 4px; }
+    .tb-sep { margin: 0 1px; }
+    .sound-popover { left: 50%; right: auto; transform: translateX(-50%); }
+  }
+  @media (max-width: 440px) {
+    .tb-progress-track { display: none; }
+    .tb-btn { padding: 0 5px; height: 34px; min-width: 28px; }
+    .tb-btn svg { width: 14px; height: 14px; }
+    .tb-sep { display: none; }
+    .cover-open-hint { bottom: 22px; }
+  }
+  /* Short landscape phone screens */
+  @media (max-height: 500px) {
+    .stage { padding: 6px 14px calc(52px + env(safe-area-inset-bottom, 0px)); }
+    .toolbar { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); padding: 3px 8px; }
+    .cover-pearl-wrap { margin-top: 16px; }
+    .cover-rule { margin: 12px 0 10px; }
+    .cover-author { margin-top: 12px; }
+    .cover-open-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="desk">
+  <div class="desk-grain"></div>
+  <div class="lamp-vignette"></div>
+
+  <!-- Resume Bookmark Toast -->
+  <div class="bookmark-toast" id="bookmark-toast" role="status" aria-live="polite">
+    <span id="bookmark-toast-text">Bookmark</span>
+    <button id="bookmark-jump-btn" type="button">Go</button>
+    <button id="bookmark-dismiss-btn" class="dismiss" type="button" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <!-- Book Stage -->
+  <main class="stage" id="stage">
+    <div class="book-scene state-closed-front" id="book-scene">
+      <div class="book-shadow"></div>
+
+      <!-- Open Hardcover Backing -->
+      <div class="book-boards cloth-texture"></div>
+
+      <!-- Closed Front Fore-Edge Thickness -->
+      <div class="closed-fore-edge"></div>
+
+      <!-- Dynamic Stacked Page Edges -->
+      <div class="page-stack page-stack-left" id="stack-left"></div>
+      <div class="page-stack page-stack-right" id="stack-right"></div>
+
+      <!-- Silk Bookmark Ribbon -->
+      <div class="silk-ribbon" id="silk-ribbon"></div>
+
+      <!-- Open Spread Pages -->
+      <div class="spread-wrap" id="spread-wrap">
+        <div class="page-slot page-slot-left" id="slot-left">
+          <div class="page-surface side-left" id="left-page"></div>
+          <div class="page-bookmark-flag" id="flag-left"></div>
+          <div class="corner-peel corner-peel-left" id="peel-left"></div>
+        </div>
+        <div class="page-slot page-slot-right" id="slot-right">
+          <div class="page-surface side-right" id="right-page"></div>
+          <div class="page-bookmark-flag" id="flag-right"></div>
+          <div class="corner-peel corner-peel-right" id="peel-right"></div>
+        </div>
+
+        <div class="spine-crease"></div>
+
+        <!-- Live Paper-Curl Overlay -->
+        <div class="curl-stage" id="curl-stage"></div>
+
+        <!-- Interactive Pointer Zones -->
+        <div class="hit-zone hit-zone-left" id="zone-left" aria-label="Previous page"></div>
+        <div class="hit-zone hit-zone-right" id="zone-right" aria-label="Next page"></div>
+      </div>
+
+      <!-- 3D Front Cover -->
+      <div class="cover-leaf front-cover-leaf" id="front-cover" role="button" tabindex="0" aria-label="Open book">
+        <div class="cover-face cover-face-outer cloth-texture">
+          <div class="closed-spine-edge"></div>
+          <div class="cover-frame"></div>
+          <div class="cover-title-block">
+            <h1 class="cover-title gold-foil">
+              <span>THE ART OF</span>
+              <span>UNFINISHED</span>
+              <span>GOODBYES</span>
+            </h1>
+            <div class="cover-rule"></div>
+            <div class="cover-subtitle">A Novel</div>
+            <div class="cover-author">Abbu Bhakar Siddik</div>
+            <div class="cover-pearl-wrap" aria-hidden="true">
+              <div class="cover-pearl-ring">
+                <div class="cover-pearl"></div>
+              </div>
+            </div>
+          </div>
+          <div class="cover-open-hint">Open</div>
+        </div>
+        <div class="cover-face cover-face-inner"></div>
+      </div>
+
+      <!-- 3D Back Cover -->
+      <div class="cover-leaf back-cover-leaf" id="back-cover" role="button" tabindex="0" aria-label="Return to book">
+        <div class="cover-face cover-face-outer cloth-texture">
+          <div class="cover-frame"></div>
+          <div class="cover-pearl-wrap" aria-hidden="true" style="margin-top:0; padding-right:12px;">
+            <div class="cover-pearl-ring" style="width:28px;height:28px;">
+              <div class="cover-pearl" style="width:14px;height:14px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cover-face cover-face-inner"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sound Options Popover -->
+  <div class="sound-popover" id="sound-popover" role="dialog" aria-label="Sound settings">
+    <div class="sound-row">
+      <span>Page Turn</span>
+      <button class="toggle-switch" id="toggle-page-sound" type="button" role="switch" aria-checked="false" aria-label="Page turn sound"></button>
+    </div>
+    <div class="sound-row">
+      <span>Ocean</span>
+      <button class="toggle-switch" id="toggle-ocean-sound" type="button" role="switch" aria-checked="false" aria-label="Ocean sound"></button>
+    </div>
+  </div>
+
+  <!-- Minimal Reading Toolbar -->
+  <nav class="toolbar" id="toolbar" aria-label="Reading controls">
+    <button class="tb-btn" id="btn-contents" type="button" title="Contents">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+      <span class="tb-label">Contents</span>
+    </button>
+
+    <div class="tb-sep"></div>
+
+    <button class="tb-btn" id="btn-prev" type="button" aria-label="Previous" title="Previous">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="tb-progress" aria-live="polite">
+      <span id="progress-label">Cover</span>
+      <div class="tb-progress-track"><div class="tb-progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <button class="tb-btn" id="btn-next" type="button" aria-label="Next" title="Next">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <div class="tb-sep"></div>
+
+    <button class="tb-btn" id="btn-bookmark" type="button" aria-label="Bookmark" title="Bookmark" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
+    </button>
+
+    <button class="tb-btn" id="btn-font-dec" type="button" aria-label="Smaller text" title="Smaller text">A−</button>
+    <button class="tb-btn" id="btn-font-inc" type="button" aria-label="Larger text" title="Larger text">A+</button>
+
+    <button class="tb-btn" id="btn-night" type="button" aria-label="Night mode" title="Night mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+
+    <button class="tb-btn" id="btn-sound" type="button" aria-label="Sound" title="Sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" id="sound-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+    </button>
+  </nav>
+</div>
+
+<!-- Slide-over Table of Contents Drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="toc-drawer" id="toc-drawer" aria-label="Contents">
+  <div class="toc-drawer-header">
+    <span class="toc-drawer-title">Contents</span>
+    <button class="toc-close" id="toc-close" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="toc-drawer-quick">
+    <button class="toc-quick-btn" id="quick-cover" type="button">Cover</button>
+    <button class="toc-quick-btn" id="quick-toc" type="button">Contents</button>
+    <button class="toc-quick-btn" id="quick-back" type="button">Back Cover</button>
+  </div>
+  <div class="toc-drawer-list" id="toc-drawer-list"></div>
+</aside>
+
+<!-- Hidden DOM Pagination Measurer -->
+<div id="measure-host"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== VERBATIM NOVEL DATA ==================== */
+  const NOVEL_PARTS = [{"id":"part1","drawing":"penguin","headerRuns":[["PART 1"],["The Boy Who Stayed"]],"tocLabel":"PART 1","tocSub":"The Boy Who Stayed","sections":[{"id":"p1-s1","kind":"section","titleRuns":["Prologue An Unfinished Heart"],"title":"Prologue An Unfinished Heart","paragraphs":[["He was a boy with an unfinished love story."],["Someone had once entered his life, made him believe in beautiful things, and then disappeared without giving him a reason."],["She ghosted him, leaving behind questions that had no answers."],["He fell into depression, questioning himself, wondering what had gone wrong."],["But he wasn't a weak boy."],["He was brave, honest, and someone who felt things deeply. Perhaps a little too deeply for a world that had forgotten how to value genuine feelings."],["He carried his past quietly."],["And then, college happened."]]},{"id":"p1-s2","kind":"section","titleRuns":["Chapter 1 The Stranger Beneath the Tree"],"title":"Chapter 1 The Stranger Beneath the Tree","paragraphs":[["College was supposed to be a new beginning."],["But beginnings aren't always beautiful."],["He entered college with no familiar faces, no close friends, and no one waiting for him."],["Slowly, everyone found their groups. Conversations turned into friendships, friendships into circles, and circles into little worlds of their own."],["He remained outside all of them."],["Nobody particularly hated him. They simply didn't notice him."],["One day, the college organised a camping trip."],["As usual, everyone had their teams. Everyone had someone to laugh with, someone to share a tent with, someone to sit beside."],["Except him."],["While wandering around the campsite, he noticed a girl sitting alone beneath a tree, beside a half-prepared tent."],["Her teammates were nowhere to be seen."],["He walked towards her."],["\"Hey, what are you waiting for?\""],["She looked at him briefly."],["\"Nothing.\""],["He glanced around."],["\"Where's your team?\""],["\"They went somewhere else.\""],["He smiled slightly."],["\"That's bad. Having a team and still being left alone.\""],["She didn't respond."],["He looked at the tent."],["\"Can I help you?\""],["She slowly lifted her face and stared at him."],["He waited for a moment."],["\"If you don't want me to, I'll leave.\""],["She looked away."],["\"You can stay... at least until I need some help. I'm not really comfortable staying here alone at night.\""],["\"Fair enough.\""],["And just like that, two strangers became temporary teammates."],["He arranged the tent, collected some wood, and started a small campfire."],["They talked about random things, the college, the surroundings, and eventually, about themselves."],["At some point, he asked her:"],["\"Tell me your story.\""],["She refused."],["He didn't insist."],["The night grew colder. She went inside the tent, while he stayed outside near the fire."],["Neither knew that the night had something else planned for them."],["A sudden scream broke the silence."],["He woke up and rushed towards the tent."],["A snake."],["She was terrified, frozen in fear."],["He somehow managed to trap it inside an empty bottle. After checking it, he told her it wasn't venomous."],["\"Relax. It's harmless.\""],["She sat there silently, still shaken."],["He returned to his place and went back to sleep as if nothing extraordinary had happened."],["By morning, she had developed a headache and wanted to leave the campsite."],["He accompanied her back to the city, took her to the hospital, and eventually dropped her home."],["No promises. No expectations. No exchange of numbers."],["Just one strange night."]]},{"id":"p1-s3","kind":"section","titleRuns":["Chapter 2 The Penguin"],"title":"Chapter 2 The Penguin","paragraphs":[["A week passed."],["Then, unexpectedly, they met again in the college canteen."],["This time, she wasn't alone."],["She introduced him to her group of three girlfriends."],["The girls immediately started teasing and flirting with him. He was good-looking, after all, and their attention was obvious."],["She hadn't expected any of this."],["Somehow, introducing him to her friends suddenly felt awkward."],["The next day, she approached him."],["\"Hey... I'm sorry about yesterday.\""],["Before he could properly respond, she left."],["That same night, there was a college celebration."],["A mirage of lights, music, laughter, and people pretending that everything in life was perfect."],["He was sitting at a table when she approached."],["\"Hey, what are you doing here?\""],["Both of them lied about why they were there."],["Neither questioned the other's answer."],["Later, it was time for the bouquet-throwing ceremony."],["She stood among the crowd."],["The bouquet flew through the air, and somehow, it landed in his hands."],["She awkwardly threw it away."],["He looked at her."],["She looked at him."],["For a brief moment, neither knew what to say."],["But something about that moment stayed with her."],["That night, she kept thinking about him."],["She thought perhaps it was better to tell him to stay away. Maybe this was getting complicated."],["But fate, or perhaps coincidence, had other plans."],["A game stall caught her attention."],["She wanted a penguin soft toy."],["Not just any toy. She really wanted to win that particular penguin."],["He was there too."],["And, as it turned out, he liked penguins as well."],["The game was simple: throw darts at the targets."],["He played."],["And he won."],["The penguin was finally his."],["She stood nearby, watching."],["He looked at the toy, then at her."],["He walked towards her and handed it over."],["\"Here. A token of friendship.\""],["She hesitated."],["Then accepted it."],["And for the first time, something changed."],["They started spending time together. Laughing, talking, sharing little moments that neither had planned."],["The boy who was once alone had finally found someone who made him feel included."],["And the girl who had once been afraid of spending a night alone had found someone whose company she began to look forward to."],["Neither said what they felt."],["Perhaps they didn't need to."],["At least, not yet."]]},{"id":"p1-s4","kind":"section","titleRuns":["Chapter 3 The Things Left Unsaid"],"title":"Chapter 3 The Things Left Unsaid","paragraphs":[["But happiness has a strange way of attracting unwanted attention."],["Her three friends began noticing how close the two had become."],["Jealousy slowly replaced their amusement."],["They didn't like seeing her spend so much time with him."],["So they planned something."],["Something that would make the two question each other."],["One day, while he was around her group, one of the girls deliberately acted drunk and behaved unusually close to him."],["She saw it."],["Her expression changed."],["Anger came before questions."],["He tried to explain, but she wasn't ready to listen."],["\"Just let me explain.\""],["She didn't."],["For him, it wasn't just about being misunderstood."],["It was about something much deeper."],["He had already experienced what it felt like when someone stopped believing in him. Now, the same feeling was returning."],["He felt unvalued."],["As if his words meant nothing."],["He walked away."],["Later, she realised something wasn't right."],["The pieces slowly came together. Her friends had planned it."],["She understood that she had made a mistake."],["She went back to him and tried to talk."],["He listened."],["But something had changed."],["He still cared about her. Perhaps more than he wanted to admit."],["But trust wasn't something he could simply switch back on."],["And she knew it."],["They both had feelings for each other, but feelings alone weren't enough to repair what had broken."],["After that, came more misunderstandings."],["More silence."],["More expectations."],["And fewer efforts."],["Sometimes, they were physically close but emotionally miles apart."],["One day, he finally decided to forgive everything."],["He was ready to start again."],["No arguments. No accusations. Just another chance."],["But when he went looking for her, she was gone."],["In her room, there was a note."],["A goodbye."],["No proper explanation. No conversation. No chance to ask why."],["She had left and gone far away."],["Again."],["The boy who once promised himself he would never go through the same thing twice was standing in front of the same kind of ending."],["Only this time, the penguin was still there."],["And so were the memories."],["End of Part I"],["Some people enter our lives to stay."],["Some enter to teach us how painful it is when they leave."],["And sometimes, the most unfinished stories aren't the ones without endings."],["They're the ones where nobody ever got to ask the final question."],["To be continued..."]]}]},{"id":"part2","drawing":"hat","headerRuns":[[["PART 2 The Pearl Beneath the Waves",1]]],"tocLabel":"PART 2 The Pearl Beneath the Waves","tocSub":"","sections":[{"id":"p2-s1","kind":"section","titleRuns":[["Scene 1 A Breeze Called Her",1]],"title":"Scene 1 A Breeze Called Her","paragraphs":[["The beach was quiet."],["The morning sun was gentle, the waves moved slowly, and a mild breeze passed over the shore."],["He was asleep on the sand, his hat resting loosely beside him."],["A sudden gust of wind lifted the hat and sent it flying across the beach."],["He moved, half-awake, trying to figure out where it had gone."],["Through his blurred vision, he noticed someone running towards him."],["A girl."],["She caught the hat, walked towards him, and stood in front of him."],["\"Hey! Is this yours? Your hat was flying away.\""],["She handed it to him."],["He looked up."],["For a moment, everything around him seemed to slow down."],["She smiled, waved her hand, and walked towards the other side of the beach."],["He didn't move."],["Her eyes, her smile, the way she walked away... something about her had captured him completely."],["He was still looking at her when a smile slowly appeared on his face."],["He sat up."],[["What was that?",2]],["There was a strange feeling in his heart, almost like butterflies fluttering inside his chest."],["He smiled to himself, picked up his hat, and decided to get something to drink."],["He didn't know her name."],["But somehow, he already wanted to see her again."]]},{"id":"p2-s2","kind":"section","titleRuns":[["Scene 2  Lost Pearl",1]],"title":"Scene 2  Lost Pearl","paragraphs":[["He found a seat at a beachside resort and ordered a drink."],["But his eyes were busy doing something else."],["Searching."],["Looking from one corner to another, hoping to catch another glimpse of the girl."],["His drink arrived."],["\"Looking for land, Mr. Columbus?\""],["He turned around."],["And there she was."],["His heart suddenly started racing."],["\"Yeah... no... I mean...\""],["He struggled to put together a sentence."],["He took a breath, trying to regain his composure."],["\"Actually, I'm looking for my lost pearl.\""],["She smiled."],["\"Oh! Then you might need some help finding it.\""],["\"Sure. Sure, I might need that. But first, let me finish my drink.\""],["She laughed and handed him a small note."],["It was an invitation to a dinner at the Night House that evening."],["He smiled."],["She walked away."],["He returned to his table, picked up his hat, and noticed another little note tucked beside it."],[["Handsome people deserve to dial this number anytime.",2]],["He looked up."],["There she was, standing at a distance."],["Between the passing crowd, their eyes met."],["She smiled."],["He smiled back."],["A small nod."],["And she disappeared into the crowd."],["He looked at the number again."],["For the first time in a long while, he was looking forward to the evening."]]},{"id":"p2-s3","kind":"section","titleRuns":[["Scene 3  The Night House",1]],"title":"Scene 3  The Night House","paragraphs":[["He didn't want to arrive empty-handed."],["Something about her made him want to do something special."],["He stopped at a jewellery store and bought a pearl necklace."],["A simple, elegant piece."],["Then he returned, got dressed, groomed himself like a gentleman, and headed towards the Night House."],["The place was alive."],["Friends gathered around, conversations filled the air, and a bonfire illuminated the darkness."],["A gentle breeze passed through the gathering, making the flames dance."],["And then he saw her."],["Her eyes caught the firelight."],["She was standing among her friends, looking absolutely gorgeous."],["He walked towards her."],["\"You look beautiful.\""],["She smiled."],["\"Thank you.\""],["\"Shall we?\""],["She gestured for him to follow."],["They walked through the place together. She asked him what he liked to eat, and eventually, they settled at the bar table."],["The dinner arrived."],["He picked up the first bite and offered it to her."],["She accepted it from his hand."],["A small gesture."],["Nothing extraordinary to anyone watching."],["But something about the way she reacted made him smile. She looked comfortable, almost childishly happy."],["For a moment, he felt like he was taking care of someone he had known for years."],["And perhaps that was the strangest thing about her."],["She didn't feel like a stranger anymore."]]},{"id":"p2-s4","kind":"section","titleRuns":[["Scene 4 One Dance Before Goodbye",1]],"title":"Scene 4 One Dance Before Goodbye","paragraphs":[["After dinner, music began playing."],["The other guests slowly moved towards the dance floor."],["He looked at her."],["\"Do you dance?\""],["She raised an eyebrow."],["\"Yes. If I'm asked properly.\""],["He smiled, stood up, and extended his hand."],["\"Princess Rafel, would you honour me with a dance?\""],["She laughed and placed her hand in his."],["\"Of course.\""],["They walked onto the dance floor."],["The music was soft."],["They moved slowly, looking into each other's eyes."],["The crowd around them gradually became nothing more than blurred silhouettes."],["He smiled."],["She smiled back."],["And then..."],["She stopped."],["Her eyes shifted towards the corner of the Night House."],["Her expression changed."],["The smile disappeared."],["He noticed it immediately."],["\"What's wrong?\""],["She looked towards the entrance again."],["\"Can you give me a minute? I'll be back.\""],["She gently released his hand and walked outside."],["A strange man standing in the corner followed her."],["He watched them disappear through the entrance."],["Something didn't feel right."]]},{"id":"p2-s5","kind":"section","titleRuns":[["Scene 5  The Stranger",1]],"title":"Scene 5  The Stranger","paragraphs":[["From the window, he could see them standing near the beach."],["The girl was arguing with the stranger."],["He couldn't hear their conversation."],["But he could see her expressions."],["Anger."],["Fear."],["Pain."],["The stranger said something."],["She began crying."],["Her legs gave way, and she collapsed onto her knees in the sand."],["The man stood there for a few moments before turning around and walking away."],["He watched until the stranger disappeared."],["Then he rushed outside."],["The beach was almost empty."],["She was still there, crying."],["He slowly approached and sat beside her."],["For a while, he said nothing."],["Then he spoke."],["\"Whatever it is, I'm here. You don't have to deal with it alone.\""],["She tried to stop crying."],["But the tears wouldn't stop."],["She looked at him."],["And then came a sentence he never expected to hear."],["\"Can you kill for me?\""],["He froze."],["She continued, her voice breaking."],["\"Or... can you kill me?\""],["He stared at her."],["\"What are you talking about?\""],["She looked towards the ocean."],["And finally, she began telling him everything."],["She had once been about to get married."],["She had imagined a future, built dreams around someone, and believed that happiness was finally within her reach."],["But misunderstandings destroyed everything."],["The relationship broke."],["The happiness she had waited for never arrived."],["And the man who had once promised her a future had become someone she couldn't escape from emotionally."],["She had been carrying that pain for longer than anyone knew."],["He listened without interrupting."],["He didn't know what to say."],["But he knew he didn't want her to feel alone anymore."],["He gently held her hand."],["\"I don't know everything you've been through. But I promise you one thing. I'll try to fix whatever I can. I'll give you reasons to smile again.\""],["He paused."],["\"I'll take care of you.\""],["She looked at him."],["He opened his pocket and brought out a small box."],["Inside was the pearl necklace."],["\"I got something for you.\""],["He placed the necklace around her neck."],["She touched the pearls gently."],["For the first time that night, she smiled again."],["He hugged her."],["And she held him tightly."],["For that moment, the world seemed kind."]]},{"id":"p2-s6","kind":"section","titleRuns":[["Scene 6  Beneath the Waves",1]],"title":"Scene 6  Beneath the Waves","paragraphs":[["Time passed."],["The night slowly turned into morning."],["The sky began changing colours, and the first light appeared over the ocean."],["They walked towards the water."],["The beach was almost deserted."],["She looked at him."],["\"Shall we?\""],["He smiled."],["They stepped into the sea."],["The cold water touched their feet, then their knees, then their waists."],["They held each other's hands and continued walking."],["The waves moved around them."],["They laughed."],["They splashed water at each other."],["For a little while, they were just two people enjoying a beautiful morning."],["Then, together, they dived beneath the surface."],["The world became silent."],["He opened his eyes underwater."],["And suddenly..."],["Something was wrong."],["The girl was floating in front of him."],["Her beautiful white dress was stained with blood."],["His smile disappeared."],["He tried to reach her."],["She was slipping away."],["He stretched his hand towards her, desperately trying to grab her."],["But he couldn't."],["Her hand slipped through his fingers."],["He tried again."],["Nothing."],["The water seemed darker."],["He couldn't hold his breath any longer."],["He pushed himself towards the surface."],[["Usssshh!",2]],["He broke through the water, gasping for air."],["And then—"]]},{"id":"p2-s7","kind":"section","titleRuns":[["Scene 7  Was It a Dream?",1]],"title":"Scene 7  Was It a Dream?","paragraphs":[["He woke up suddenly."],["His breathing was heavy."],["His eyes opened wide."],["He looked around."],["The beach."],["The sand."],["The morning breeze."],["He was back where he had started."],["He turned towards his right."],["His hat had blown away and was stuck against a rock."],["He reached for it."],["And froze."],["A pearl necklace was attached to the hat."],["The same necklace."],["The one he had given her."],["He slowly picked it up."],["Looked at the pearls."],["Then looked towards the ocean."],["His mind was racing."],[["Was it a dream?",2]],[["Or was it real?",2]],["He remembered her words."],["\"Can you kill for me? Or can you kill me?\""],["And suddenly, the pieces began forming a disturbing picture."],["What if she wasn't asking him to kill someone else?"],["What if the strange man wasn't someone else at all?"],["What if the man she was arguing with..."],["Was him?"],["Perhaps the strange man represented the version of himself that had never escaped his past."],["The boy who had been abandoned."],["The boy who couldn't trust."],["The boy who carried anger, regret, and unfinished memories."],["He had survived."],["But the girl hadn't."],["Perhaps, in that strange dream, she could only survive if he had let go of the man he used to be."],["Perhaps he was the strange man."],["And by surviving, he had killed the possibility of her happiness."],["Or perhaps none of it meant anything."],["Perhaps it was just a dream."],["He looked at the necklace again."],["He walked towards the Night House and hung his hat there, leaving the necklace attached to it."],["A memory of a night that might never have happened."],["He stood there for a moment, looking at the empty beach."],["The ocean waves rolled towards the shore."],["And slowly, they washed away the tears he never allowed himself to shed."],[["The ocean kept the secret.",1]],[["He kept the pearl.",1]],["And somewhere between a dream and reality, another love story remained unfinished."],[["To be continued...",2]]]}]},{"id":"part3","drawing":"envelope","headerRuns":[[["PART III ,THE LAST ADDRESS",1]]],"tocLabel":"PART III ,THE LAST ADDRESS","tocSub":"","sections":[{"id":"p3-s1","kind":"section","titleRuns":[["Chapter 1  A City Called London",1]],"title":"Chapter 1  A City Called London","paragraphs":[["It was December."],["Christmas was approaching, and London was covered in the quiet beauty of winter. The morning sun slowly appeared between the buildings, while the remaining snow began melting along the streets."],["A man walked along the pavement, holding a small piece of paper."],["On it was an address in Amsterdam and a phone number."],["He stopped outside a coffee shop, walked in, and ordered a coffee. Sitting beside the window, he watched people passing by, occasionally glancing at the note in his hand."],["He was waiting for a friend."],["A few minutes later, his phone rang."],["\"Hey, mate. I'm really sorry, but I won't be able to make it today.\""],["The man sighed."],["\"That's alright. No problem.\""],["\"Actually, why don't you come over to my place? We can meet there.\""],["\"Sure. I'll see you soon.\""],["He ended the call, finished his coffee, and stepped back onto the street."],["On his way towards his friend's house, something caught his attention."],["An art gallery."],["Inside, a woman with beautiful eyes and fluffy black hair was standing with a camera, capturing photographs of the artwork."],["He stopped for a moment."],["There was something about her."],["Without thinking too much, he walked inside and approached her."],["\"Hello, Miss...\""],["She turned towards him."],["\"Maya.\""],["He looked into her eyes and smiled."],["\"The art seen through the eyes connects to the soul.\""],["She smiled."],["\"You love capturing art too?\""],["\"Yes. But I prefer saving it in my heart.\""],["She laughed softly."],["\"Wow. That's interesting.\""],["He looked around."],["\"If you don't mind, could I have a look at your art collection?\""],["\"Of course.\""],["She began showing him around."],["Each photograph had its own story. Some captured beautiful landscapes, others captured little moments of everyday life."],["He carefully observed every piece."],["\"Did you like it?\" she asked."],["\"I love it.\""],["They continued talking as they walked down the street together."],["Eventually, he reached his friend's house."],["Maya happened to live on the neighbouring street."],["Before leaving, she smiled and said,"],["\"See you soon.\""],["\"See you.\""],["She walked away."],["He watched her for a moment before heading inside."],["There was a little spark in her eyes that he couldn't quite explain."],["But perhaps one meeting wasn't enough to understand what he had just felt."],["Or perhaps it was only the beginning."]]},{"id":"p3-s2","kind":"section","titleRuns":[["Chapter 2  A Familiar Stranger",1]],"title":"Chapter 2  A Familiar Stranger","paragraphs":[["The following morning, John woke up, got ready, and accompanied his friend to the hospital."],["He had come to London for medical consultations and a series of tests."],["His friend tried to reassure him."],["\"Everything will be alright, mate. Don't worry too much.\""],["John nodded."],["\"Yeah. Let's see.\""],["After completing the medical tests, the two friends spent some time together."],["Later, they sat near the Amsterdam Bridge Park, enjoying the peaceful surroundings."],["His friend looked at him."],["\"So, when are you planning to visit that address on the note?\""],["John took a deep breath."],["\"Hmmm...\""],["He looked towards the distance."],["\"I still have some time. I want to see her one last time.\""],["His friend didn't ask anything further."],["He knew there were things John preferred to keep to himself."],["A little later, John walked towards the coffee shop."],["And there she was."],["Maya."],["She was sitting inside, and he waved at her through the window."],["\"Nice to see you again! Working alone today?\""],["She smiled."],["\"No. My close friend is over there, on a call.\""],["\"Oh, okay.\""],["John tried to look towards the other side, but the crowd outside momentarily blocked his view of her."],["Maya looked back at him."],["\"I'll meet you in the evening.\""],["He smiled."],["\"Sure. See you then.\""],["He picked up his coffee and headed home."],["He had no idea that the evening would change something between them."]]},{"id":"p3-s3","kind":"section","titleRuns":[["Chapter 3  Three Hours and a Bouquet",1]],"title":"Chapter 3  Three Hours and a Bouquet","paragraphs":[["The evening arrived."],["John was relaxing when his phone rang."],["\"Hello?\""],["\"Hey, it's Maya.\""],["He immediately smiled."],["\"Hey! I was actually waiting for you at the art gallery.\""],["She laughed."],["\"I'm sorry. I got caught up working on my art collection, and it's taking longer than expected.\""],["She paused."],["\"If you don't mind, could you come over and help me organise everything?\""],["\"Of course. I'll be there in ten minutes.\""],["John got ready and headed towards her house."],["A few minutes later, he stood outside her door and knocked."],["Maya opened it."],["But before she could say anything, John presented her with a bouquet of roses."],["She looked at the flowers, then at him."],["A surprised smile appeared on her face."],["\"These are for me?\""],["\"Well, I didn't bring them for your neighbour.\""],["She laughed."],["\"Thank you!\""],["For a moment, their eyes met."],["Neither said anything."],["There was an unfamiliar warmth in that little silence."],["John finally broke it."],["\"Hmmm... Maya?\""],["\"Oh! Sorry. Please, come in.\""],["She welcomed him inside and took him to the drawing room."],["Photographs and artwork were spread across the floor, tables, and walls."],["She wanted to arrange the entire collection into a timeline, connecting each photograph to the next."],["John looked around."],["\"So, this is the masterpiece we're working on?\""],["\"Exactly. And I really need your help.\""],["\"Alright, boss. Let's get started.\""],["They began sorting through the photographs."],["One by one, they arranged them according to their dates and themes. They discussed the pictures, laughed at a few mistakes, and occasionally disagreed about where certain photographs belonged."],["What was supposed to be a little help turned into hours of teamwork."],["Three hours passed."],["Finally, at around ten in the evening, they stepped back to admire the finished collection."],["\"Finally! It's done!\" Maya exclaimed."],["She looked at the photographs with satisfaction."],["\"Wow... Look at this. It's gorgeous.\""],["John looked at the artwork, then turned towards her."],["\"Yes. Absolutely gorgeous.\""],["Maya smiled."],["\"Without you, I don't think I could have completed this.\""],["She stepped forward and hugged him."],["It was a warm, unexpected hug."],["After a moment, she pulled back and looked at him."],["\"By the way, I don't think I've asked you something.\""],["\"What?\""],["\"What's your name?\""],["He smiled."],["\"John.\""],["She looked into his eyes."],["\"John...\""],["She paused."],["\"Stay with me tonight. It's getting late, and I don't want this evening to end just yet.\""],["John smiled."],["\"Well, what are we having for dinner?\""],["Maya laughed."],["\"Come on. Let's make something.\""],["They walked into the kitchen."],["Music played in the background as they prepared dinner together. There were little arguments about ingredients, playful jokes, and plenty of laughter."],["It wasn't a grand evening."],["It wasn't planned."],["But something beautiful was beginning to take shape."],["Two people were slowly getting comfortable with each other."],["And sometimes, that's how the strongest connections begin."],["The following morning, John woke up."],["Maya was asleep beside him, resting peacefully in his arms."],["He looked at her."],["For a moment, time seemed to stand still."],["He smiled quietly, careful not to wake her."],["There was something beautiful about that morning."],["Something he hadn't felt in a long time."]]},{"id":"p3-s4","kind":"section","titleRuns":[["Chapter 4 A Birthday Full of Memories",1]],"title":"Chapter 4 A Birthday Full of Memories","paragraphs":[["Days passed."],["John and Maya began spending more time together."],["Their days were filled with conversations, little adventures, shared meals, and moments that neither wanted to end."],["Maya slowly began to realise that John was becoming someone special to her."],["Not just someone she enjoyed spending time with."],["Someone she could imagine building a future with."],["Then came New Year's Eve, 2018."],["The streets were decorated, people were celebrating, and the city was preparing to welcome another year."],["John and Maya were walking together when she suddenly asked,"],["\"When's your birthday?\""],["John looked at her."],["\"It's in January.\""],["\"Oh! Really?\""],["He laughed."],["\"What's so surprising about that?\""],["Maya smiled."],["\"Actually, I have a close friend who owns a beautiful art gallery at her home. She's currently away on vacation with her boyfriend.\""],["She paused, thinking about something."],["\"I was wondering... maybe we could celebrate your birthday there. We could have a nice dinner surrounded by beautiful artwork.\""],["John smiled."],["\"That sounds amazing.\""],["He looked at her."],["\"You're already planning my birthday?\""],["\"Of course. Someone has to make it special.\""],["He laughed."],["But Maya had another plan."],["She wanted to make that birthday unforgettable."],["She had decided that she would finally tell John how she felt about him."],["She wanted to propose to him in a place surrounded by the things they both loved."],["Art."],["Fine dining."],["And a little adventure."],["She began preparing everything secretly."]]},{"id":"p3-s5","kind":"section","titleRuns":[["Chapter 5  The Paintings",1]],"title":"Chapter 5  The Paintings","paragraphs":[["January arrived."],["It was John's birthday."],["Maya had arranged everything at her friend's house, transforming the art gallery into a beautiful celebration."],["The hall was decorated with photographs, soft lighting, and memories they had captured together."],["John and Maya dressed up for the evening and arrived at the house."],["John looked around in amazement."],["\"Wow...\""],["He slowly walked through the hall, looking at the decorations."],["\"This is incredible.\""],["Maya smiled."],["\"Happy birthday, John.\""],["He turned towards her."],["\"This is probably the best birthday I've ever had.\""],["They settled down for dinner."],["The evening was going perfectly."],["Maya was getting ready to tell him something important."],["She looked at him."],["\"John, there's something I want to tell you...\""],["At that very moment, the gallery's spotlights switched on."],["Maya smiled and gestured towards the artwork."],["\"Before that, I want you to see something. These paintings were created by my friend.\""],["John turned towards the walls."],["And then"],["He froze."],["His expression changed completely."],["The smile disappeared from his face."],["He stood up slowly and began looking at the paintings one by one."],["There was a painting of a boy sitting beside a camping tent."],["Another showed a girl collecting wood beneath a tree."],["Then came a painting of a snake."],["His breathing changed."],["He moved towards another wall."],["A Ferris wheel."],["A boy standing with a penguin soft toy in his hands."],["John couldn't move."],["These weren't ordinary paintings to him."],["They were memories."],["Memories he had spent so long trying to escape."],["The camping trip."],["The girl beneath the tree."],["The little penguin."],["The moments that had once made him happy and the ending that had left him with unanswered questions."],["It was Lucia."],["Or at least, the memories of her."],["His hands began trembling."],["The room felt smaller."],["The voices around him became distant."],["He couldn't understand what he was seeing."],["Why were those memories hanging on the walls?"],["Why here?"],["Why now?"],["Maya noticed his expression."],["\"John?\""],["He didn't respond."],["\"John, what's wrong?\""],["He looked at her, but he couldn't find the words."],["Without saying anything, he walked out of the gallery."]]},{"id":"p3-s6","kind":"section","titleRuns":[["Chapter 6  The Story of Lucia",1]],"title":"Chapter 6  The Story of Lucia","paragraphs":[["John returned to Maya's house."],["He poured himself a glass of wine and sat quietly."],["Maya followed him, visibly worried."],["\"John, what happened back there?\""],["He remained silent."],["\"What was that? Did something go wrong? Did I do something?\""],["He looked at her."],["\"No, Maya. It's not you.\""],["He reached into his pocket and took out the small note he had been carrying."],["The address."],["The phone number."],["He handed it to her."],["Maya looked at the paper."],["Her expression changed."],["\"Where did you get this?\""],["John took a deep breath."],["\"She's Lucia.\""],["Maya looked at him."],["\"Lucia?\""],["John nodded."],["And then he began telling her everything."],["He spoke about college."],["About being alone."],["About the camping trip beneath the tree."],["About the girl who had once refused to tell him her story."],["He told her about the misunderstandings, the little penguin, the friendship that slowly became something more, and the goodbye that had arrived without warning."],["He told her how he had gone looking for Lucia, only to find a note instead."],["How he had waited for answers that never came."],["And how, despite everything, a part of him had never managed to let go."],["Maya listened without interrupting."],["She finally understood why those paintings had affected him so deeply."],["The photographs weren't simply artwork."],["They were pieces of a life John had been trying to leave behind."],["When he finished, Maya moved closer and hugged him tightly."],["She didn't ask him to forget."],["She didn't question his feelings."],["She simply stayed beside him."],["That night, they eventually went to sleep."],["But Maya had something she still wanted to tell him."],["Something she had planned for his birthday."],["And now, she wasn't sure when she would get another chance."]]},{"id":"p3-s7","kind":"section","titleRuns":[["Chapter 7  The Empty Room",1]],"title":"Chapter 7  The Empty Room","paragraphs":[["The following morning, Maya woke up."],["She reached towards the other side of the bed."],["Empty."],["She looked around."],["\"John?\""],["No answer."],["She got up and walked through the house."],["He was nowhere to be seen."],["Then she noticed something on the table."],["A letter."],["Beside it was the wine bottle from the previous night."],["She picked up the letter and began reading."],["John had left London."],["He had returned to his own city without saying goodbye."],["Maya stood there, holding the letter."],["Her eyes slowly filled with tears."],["She had wanted to tell him that he deserved to be loved with the same honesty and depth that he gave to others."],["She wanted him to know that he didn't have to keep living inside his past."],["But he had left before she could say any of it."],["She looked at the empty room."],["And for the first time, she understood how painful it was to wait for someone who wasn't there."]]},{"id":"p3-s8","kind":"section","titleRuns":[["Chapter 8  The Ocean Between Memories",1]],"title":"Chapter 8  The Ocean Between Memories","paragraphs":[["John had travelled to the coastal hills."],["For two days, he didn't contact anyone."],["No calls."],["No messages."],["No explanations."],["He spent his time alone, walking through the hills and trying to understand everything that had happened."],["He needed distance."],["Not from Maya."],["Not even from Lucia."],["But from the thoughts that had been following him everywhere."],["Eventually, he ran out of food and decided to head down towards a coastal town."],["As he reached the city, he noticed a beautiful beach resort."],["The ocean was calm, the breeze was gentle, and the surroundings offered the kind of silence he desperately needed."],["He decided to stay there for the day."],["He found a quiet spot on the beach, placed his hat beside him, and lay down on the sand."],["The sound of the waves slowly became softer."],["His eyes closed."],["And he fell into a deep sleep."],[["(The events of Part II — The Hat of Pearls.)",1]]]},{"id":"p3-s9","kind":"section","titleRuns":[["Chapter 9  The Message",1]],"title":"Chapter 9  The Message","paragraphs":[["When John finally woke up that night, something had changed."],["He looked around, collected his belongings, and made his way towards the Night House."],["Once there, he checked his phone."],["There were several missed calls and messages."],["Some from Maya."],["Some from his friend."],["He began reading them."],["Then another message caught his attention."],["He opened it."],["His expression changed instantly."],["He read it again."],["And again."],["For a few seconds, he simply stood there, unable to react."],["Then he packed his things and made arrangements to return to London."],["Something had happened."],["Something he could no longer ignore."]]},{"id":"p3-s10","kind":"section","titleRuns":[["Chapter 10  Two Weeks Later",1]],"title":"Chapter 10  Two Weeks Later","paragraphs":[["While John was away, Maya had been trying to understand everything."],["She had also spoken to her close friend, Lucia."],["She told Lucia that she had met someone."],["Someone who had unexpectedly entered her life."],["Someone she had fallen deeply in love with."],["His name was John."],["And when Lucia heard that name, everything became complicated."],["She had been waiting for John."],["For almost a year, she had hoped that one day he would come looking for her."],["But now she was hearing about him from someone else."],["Someone who had fallen in love with him."],["And for the first time, Lucia began to realise that the memories she had once treasured might have become a source of pain for the very person she had left behind."],["Two weeks passed."],["John finally returned to London."],["He went straight to his friend's house and showed him the message."],["His friend read it."],["His expression changed."],["He looked at John, unable to hide his shock."],["John took a deep breath."],["\"It's time.\""],["His friend looked at him."],["\"Time for what?\""],["John looked towards the window."],["\"Time to see her one last time.\""]]},{"id":"p3-s11","kind":"section","titleRuns":[["Chapter 11  One Last Meeting",1]],"title":"Chapter 11  One Last Meeting","paragraphs":[["John went to Maya's house."],["She opened the door."],["For a moment, neither spoke."],["Maya looked worried. She had been afraid that she had lost him completely."],["Before she could say anything, she stepped forward."],["\"Don't ever leave me like that again.\""],["Her voice trembled."],["\"Whatever happens, whatever situation we're in... don't just disappear.\""],["John looked at her."],["His eyes slowly filled with tears."],["He had no words."],["Maya looked at him."],["\"Did you see the message?\""],["He nodded."],["\"Yes.\""],["She waited."],["John took a breath."],["\"I'm coming to Lucia's wedding.\""],["Maya stood silently."],["She understood."],["There was something John needed to do before he could move forward."],["And this time, she wasn't going to stop him."]]},{"id":"p3-s12","kind":"section","titleRuns":[["Chapter 12  The Last Time",1]],"title":"Chapter 12  The Last Time","paragraphs":[["The following day, John and Maya got ready for the wedding."],["John wore a peach suit and his pearl-decorated hat."],["Maya dressed elegantly beside him."],["His friend joined them for the journey."],["They travelled together towards the wedding venue."],["As they arrived, John slowly stepped out."],["He looked around."],["People were gathering, music was playing, and the atmosphere was filled with celebration."],["And then he saw her."],["Lucia."],["Standing there, dressed for her wedding."],["For a moment, everything around him seemed to disappear."],["The girl beneath the tree."],["The girl who had once received a little penguin."],["The girl whose memories had followed him across years and cities."],["She was right there."],["But this time, there was no camping trip."],["No college canteen."],["No game stall."],["No opportunity to begin again."],["Their eyes met."],["Lucia recognised him."],["Her expression changed."],["And suddenly, the emotions they had both carried for so long came rushing back."],["John looked at her."],["Lucia looked at him."],["Neither moved towards the other."],["Maya stood beside John."],["His friend stood nearby."],["All four of them were emotional."],["All four had tears in their eyes."],["But everyone had a different reason."],["Lucia was looking at someone she had once lost."],["John was looking at someone he had never completely forgotten."],["Maya was standing beside the man she loved, realising that some parts of his past would always remain with him."],["And his friend was watching someone he cared about face a moment that neither time nor distance could make easier."],["John had come to see Lucia one last time."],["And perhaps, for the first time, he understood that letting go didn't mean pretending someone had never mattered."],["Sometimes, it simply meant accepting that their story had reached a different destination."]]},{"id":"p3-s13","kind":"section","titleRuns":[["Chapter 13  The Unwritten Future",1]],"title":"Chapter 13  The Unwritten Future","paragraphs":[["Later that night, John and Maya sat together."],["The wedding was over."],["The celebrations had faded."],["Maya looked at him."],["\"John...\""],["He turned towards her."],["\"You need to let go now.\""],["She paused."],["\"Whatever happened between you and Lucia, it belongs to the past. You've seen her. You've finally had that chance.\""],["She held his hand."],["\"Now, I want us to have a future. I want you to move forward with me.\""],["John looked at her."],["He smiled faintly."],["But there was something in his eyes that she couldn't understand."],["He reached for his phone."],["There was a message he had received that night at the Night House."],["The message he had opened."],["The message that had changed his expression."],["He handed her the phone."],["Maya began reading."],["And within seconds, her entire world seemed to stop."],["It was his medical report."],["The tests he had undergone in London had revealed something devastating."],["John had been diagnosed with advanced-stage brain cancer."],["The doctors had informed him that his time was limited."],["Maya looked up."],["Her eyes filled with tears."],["\"John...\""],["She couldn't finish the sentence."],["Everything suddenly made sense."],["The hospital visits."],["The medical tests."],["The way he had spoken about seeing Lucia one last time."],["His sudden departures."],["The silence."],["The urgency with which he had returned to London."],["He hadn't simply been running away from his past."],["He had been trying to make peace with everything before his time ran out."],["Maya's heart broke."],["She finally understood that while John had been carrying the memories of Lucia, he had also been carrying a future he knew might never arrive."],["And now she was facing the same uncertainty."],["She had fallen in love with someone she wanted to spend her life with."],["But life had given her no promise of that future."]]},{"id":"p3-s14","kind":"section","titleRuns":[["Chapter 14  The Story Remains Incomplete",1]],"title":"Chapter 14  The Story Remains Incomplete","paragraphs":[["John and Maya decided to spend the time they had together."],["They travelled, laughed, cooked, explored new places, and created memories out of ordinary days."],["They stopped worrying about grand plans."],["They stopped counting the days."],["For Maya, every moment became precious."],["Every conversation."],["Every smile."],["Every morning she woke up beside him."],["She wanted to make him happy."],["And John wanted to give her the love she deserved."],["But Maya didn't realise that, with every beautiful memory they created, she was slowly building a collection of memories she might one day have to live without."],["She had fallen in love with a man who had already begun saying goodbye to the world in his own quiet way."],["And John?"],["He had finally found someone who wanted to stay."],["But this time, it wasn't his past that threatened to take someone away from him."],["It was time itself."],[["Some stories remain unfinished because people leave.",1]],[["Some remain unfinished because life doesn't give them enough time.",1]],["And some stories..."],["Are never meant to have an ending."]]},{"id":"p3-s15","kind":"note","titleRuns":[["AUTHOR'S NOTE",1]],"title":"AUTHOR'S NOTE","paragraphs":[["The boy who once stayed alone beneath a tree had finally found someone willing to stay beside him."],["But the universe had a different plan."],["He had spent years trying to understand why someone left him."],["Now, he was facing a question he could never answer."],["How do you say goodbye to someone who has finally given you a reason to stay?"],[["The story remains incomplete.",1]]]}]}];
+
+  /* ==================== LINE DRAWINGS (PART DIVIDERS) ==================== */
+  const DRAWINGS = {
+    // Part 1: Minimal, serene line-drawing penguin
+    penguin: `<svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Outer body silhouette -->
+      <path d="M56 16 C44 16 37 24 37 35 C37 41 39 45 37 51 C31 64 29 80 35 90 C39 96 47 98 58 98 C70 98 79 94 82 84 C85 73 81 58 75 47 C72 41 72 34 71 28 C70 20 64 16 56 16 Z"/>
+      <!-- Soft inner belly arc -->
+      <path d="M47 42 C43 56 43 76 49 89 C52 94 60 95 66 91 C71 86 73 70 69 54 C67 47 63 42 58 41"/>
+      <!-- Delicate wing resting along side -->
+      <path d="M68 48 C77 54 83 68 80 82 C76 80 71 71 67 60"/>
+      <!-- Quiet opposite flipper hint -->
+      <path d="M38 49 C31 57 27 68 28 76 C31 74 34 68 37 61"/>
+      <!-- Beak -->
+      <path d="M38 28 L28 31.5 L38 35"/>
+      <!-- Eye -->
+      <circle cx="48" cy="27" r="1.4" fill="currentColor" stroke="none"/>
+      <!-- Feet -->
+      <path d="M43 97 C39 99 35 100 33 101 M48 97.5 C46 100 44 101 42 101.5"/>
+      <path d="M64 97 C62 100 59 101 56 101.5 M69 96.5 C67 99 65 100 63 101"/>
+      <!-- Tiny snow/ice horizon stroke -->
+      <path d="M18 102 Q60 104 102 101.5" stroke-opacity="0.38" stroke-width="1"/>
+    </svg>`,
+
+    // Part 2: Classic wide-brimmed beach hat with ribbon & strand of pearls
+    hat: `<svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Sweeping brim -->
+      <path d="M10 66 C18 49 48 44 74 44 C104 44 128 50 132 61 C135 70 112 79 74 79 C38 79 6 75 10 66 Z"/>
+      <!-- Back curve depth under brim -->
+      <path d="M16 68 C32 76 102 77 127 64" stroke-opacity="0.4" stroke-width="1"/>
+      <!-- Crown dome -->
+      <path d="M42 52 C42 36 47 22 69 20 C91 18 99 33 100 50"/>
+      <!-- Crown gentle dent -->
+      <path d="M56 26 C64 29 76 28 84 23" stroke-opacity="0.45" stroke-width="1"/>
+      <!-- Hatband ribbon -->
+      <path d="M42 47 C56 54 86 53 100 45"/>
+      <path d="M42 53 C57 60 86 59 100 51"/>
+      <!-- Delicate strand of pearls draped along ribbon & brim -->
+      <circle cx="48" cy="52" r="2.2" fill="var(--paper-base)"/>
+      <circle cx="54.5" cy="54.2" r="2.4" fill="var(--paper-base)"/>
+      <circle cx="61.5" cy="55.6" r="2.5" fill="var(--paper-base)"/>
+      <circle cx="69" cy="56.1" r="2.6" fill="var(--paper-base)"/>
+      <circle cx="76.5" cy="55.7" r="2.5" fill="var(--paper-base)"/>
+      <circle cx="83.5" cy="54.3" r="2.4" fill="var(--paper-base)"/>
+      <circle cx="90" cy="52" r="2.2" fill="var(--paper-base)"/>
+      <!-- Trailing pearls slipping gracefully over the brim -->
+      <circle cx="96" cy="55.5" r="2.1" fill="var(--paper-base)"/>
+      <circle cx="101" cy="60.5" r="2.0" fill="var(--paper-base)"/>
+      <circle cx="104.5" cy="66.5" r="1.9" fill="var(--paper-base)"/>
+      <!-- Soft wave horizon line -->
+      <path d="M18 89 Q42 85 66 89 T122 88" stroke-opacity="0.34" stroke-width="1"/>
+    </svg>`,
+
+    // Part III: Delicate sealed envelope with slight tilt
+    envelope: `<svg viewBox="0 0 130 96" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="rotate(-3.5 65 48)">
+        <!-- Envelope body -->
+        <rect x="18" y="21" width="94" height="58" rx="2.5"/>
+        <!-- Lower inner diagonal fold lines -->
+        <path d="M19 78 L54 49" stroke-opacity="0.6"/>
+        <path d="M111 78 L76 49" stroke-opacity="0.6"/>
+        <!-- Top triangular flap -->
+        <path d="M19 22 L65 56 L111 22"/>
+        <!-- Tiny wax seal circle -->
+        <circle cx="65" cy="56" r="6" fill="var(--paper-base)"/>
+        <circle cx="65" cy="56" r="2.4" stroke-opacity="0.65" stroke-width="1"/>
+      </g>
+      <!-- Subtle resting shadow line -->
+      <path d="M22 87 Q66 89 112 84" stroke-opacity="0.28" stroke-width="1"/>
+    </svg>`
+  };
+
+  /* ==================== HELPERS ==================== */
+  const $ = (id) => document.getElementById(id);
+  const STORAGE_KEY = 'unfinished_goodbyes_v1';
+
+  const loadPrefs = () => {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  };
+  const savePrefs = (patch) => {
+    try {
+      const next = { ...loadPrefs(), ...patch };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {}
+  };
+
+  const escapeHTML = (s) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  /** Convert compact run array to plain text */
+  const runsToText = (runs) =>
+    runs.map(r => (typeof r === 'string' ? r : r[0])).join('');
+
+  /** Slice a compact run array by exact character offsets [start, end) */
+  const sliceRuns = (runs, start, end) => {
+    const out = [];
+    let pos = 0;
+    for (const r of runs) {
+      const text = typeof r === 'string' ? r : r[0];
+      const flags = typeof r === 'string' ? 0 : r[1];
+      const rEnd = pos + text.length;
+      if (rEnd > start && pos < end) {
+        const s = Math.max(0, start - pos);
+        const e = Math.min(text.length, end - pos);
+        const part = text.slice(s, e);
+        if (part) out.push(flags ? [part, flags] : part);
+      }
+      pos = rEnd;
+      if (pos >= end) break;
+    }
+    return out;
+  };
+
+  /** Render compact run array to exact HTML preserving bold/italic/whitespace */
+  const renderRunsHTML = (runs) => {
+    let html = '';
+    for (const r of runs) {
+      const text = typeof r === 'string' ? r : r[0];
+      const flags = typeof r === 'string' ? 0 : r[1];
+      let chunk = escapeHTML(text);
+      if (flags & 2) chunk = `<em>${chunk}</em>`;
+      if (flags & 1) chunk = `<strong>${chunk}</strong>`;
+      html += chunk;
+    }
+    return html;
+  };
+
+  /** Find word-boundary split indices for a paragraph string */
+  const getWordBreakPoints = (text) => {
+    const pts = [];
+    const re = /\s+/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > 0 && m.index + m[0].length < text.length) {
+        pts.push({ endBefore: m.index, startAfter: m.index + m[0].length });
+      }
+    }
+    return pts;
+  };
+
+  /* ==================== WEB AUDIO SOUND ENGINE ==================== */
+  const SoundEngine = (() => {
+    let ctx = null;
+    let pageEnabled = false;
+    let oceanEnabled = false;
+    let oceanNodes = null;
+
+    const ensureCtx = () => {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    };
+
+    /** Soft synthesized cotton-paper rustle */
+    const playPageTurn = (direction = 1) => {
+      if (!pageEnabled) return;
+      const ac = ensureCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const dur = 0.42;
+      const len = Math.floor(ac.sampleRate * dur);
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
+      const data = buf.getChannelData(0);
+      // Shaped white noise burst with gentle micro-texture
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        const env =
+          Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 1.6) *
+          (0.65 + 0.35 * Math.sin(t * 17.0));
+        const white = Math.random() * 2 - 1;
+        last = last * 0.52 + white * 0.48;
+        data[i] = last * env * 0.45;
+      }
+
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+
+      const bp = ac.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(direction > 0 ? 1800 : 1500, now);
+      bp.frequency.exponentialRampToValueAtTime(direction > 0 ? 920 : 2100, now + dur * 0.85);
+      bp.Q.value = 1.15;
+
+      const gain = ac.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      src.connect(bp);
+      bp.connect(gain);
+      gain.connect(ac.destination);
+      src.start(now);
+
+      // Gentle soft settle thump when the sheet lands
+      const osc = ac.createOscillator();
+      const oGain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(115, now + dur * 0.62);
+      osc.frequency.exponentialRampToValueAtTime(52, now + dur * 0.95);
+      oGain.gain.setValueAtTime(0.0001, now + dur * 0.62);
+      oGain.gain.linearRampToValueAtTime(0.025, now + dur * 0.66);
+      oGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.95);
+      osc.connect(oGain);
+      oGain.connect(ac.destination);
+      osc.start(now + dur * 0.62);
+      osc.stop(now + dur);
+    };
+
+    /** Calm distant ocean surf using stereo brown/pink noise + slow LFO */
+    const startOcean = () => {
+      const ac = ensureCtx();
+      if (!ac || oceanNodes) return;
+
+      const len = ac.sampleRate * 4;
+      const buf = ac.createBuffer(2, len, ac.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + w * 0.029;
+          b1 = 0.985 * b1 + w * 0.032;
+          b2 = 0.950 * b2 + w * 0.048;
+          d[i] = (b0 + b1 + b2 + w * 0.015) * 0.65;
+        }
+      }
+
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 340;
+
+      const lfo = ac.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.11; // ~9s calm wave cycle
+      const lfoFilterGain = ac.createGain();
+      lfoFilterGain.gain.value = 260;
+      lfo.connect(lfoFilterGain);
+      lfoFilterGain.connect(lp.frequency);
+
+      const waveGain = ac.createGain();
+      waveGain.gain.value = 0.08;
+      const lfoAmpGain = ac.createGain();
+      lfoAmpGain.gain.value = 0.042;
+      lfo.connect(lfoAmpGain);
+      lfoAmpGain.connect(waveGain.gain);
+
+      const master = ac.createGain();
+      master.gain.setValueAtTime(0.0001, ac.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.75, ac.currentTime + 1.8);
+
+      src.connect(lp);
+      lp.connect(waveGain);
+      waveGain.connect(master);
+      master.connect(ac.destination);
+
+      src.start();
+      lfo.start();
+      oceanNodes = { src, lfo, master };
+    };
+
+    const stopOcean = () => {
+      if (!oceanNodes || !ctx) return;
+      const { src, lfo, master } = oceanNodes;
+      const now = ctx.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      setTimeout(() => {
+        try { src.stop(); lfo.stop(); } catch {}
+      }, 950);
+      oceanNodes = null;
+    };
+
+    return {
+      setPage(v) { pageEnabled = !!v; },
+      setOcean(v) {
+        oceanEnabled = !!v;
+        if (oceanEnabled) startOcean(); else stopOcean();
+      },
+      isPage() { return pageEnabled; },
+      isOcean() { return oceanEnabled; },
+      playPageTurn,
+    };
+  })();
+
+  /* ==================== BOOK STATE ==================== */
+  const FONT_STEPS_DESKTOP = [14.5, 16, 17.5, 19, 20.5];
+  const FONT_STEPS_MOBILE  = [14, 15.2, 16.4, 17.6, 19];
+
+  const prefs = loadPrefs();
+  const state = {
+    mode: 'closed-front', // 'closed-front' | 'open' | 'closed-back'
+    singleMode: window.innerWidth < 860,
+    fontStep: typeof prefs.fontStep === 'number' ? Math.max(0, Math.min(4, prefs.fontStep)) : 1,
+    nightMode: !!prefs.nightMode,
+    bookmark: prefs.bookmark || null, // { sectionId, pIdx, charOffset, label }
+    pages: [],        // Array of page descriptors
+    tocMap: {},       // targetId -> pageIndex
+    spreadIndex: 0,   // Desktop: left page index (always even). Mobile: active single page index.
+    isAnimating: false,
+    curlActive: false,
+  };
+
+  if (state.nightMode) document.body.classList.add('night-mode');
+
+  /* ==================== LAYOUT METRICS ==================== */
+  function computeMetrics() {
+    const vv = window.visualViewport;
+    const vw = Math.round(vv ? vv.width : window.innerWidth);
+    const vh = Math.round(vv ? vv.height : window.innerHeight);
+    const single = vw < 860 || vh < 480;
+    state.singleMode = single;
+    document.body.classList.toggle('single-mode', single);
+
+    const shortScreen = vh < 520;
+    const availH = vh - (shortScreen ? 62 : (single ? 84 : 96));
+    const availW = vw - (single ? 28 : 86);
+
+    let pageW, pageH;
+    const boardPad = single ? 6 : 9;
+
+    if (single) {
+      pageW = Math.min(480, Math.max(240, availW - boardPad * 2));
+      pageH = Math.min(740, Math.max(260, availH - boardPad * 2));
+      // Keep bookish proportions on tall/wide screens
+      const maxH = pageW * 1.62;
+      if (pageH > maxH) pageH = Math.floor(maxH);
+    } else {
+      // Classic hardcover 1 : 1.41 aspect ratio
+      pageH = Math.min(700, Math.max(380, availH - boardPad * 2));
+      pageW = Math.floor(pageH / 1.41);
+      const maxPairW = Math.floor((availW - boardPad * 2) / 2);
+      if (pageW > maxPairW) {
+        pageW = maxPairW;
+        pageH = Math.floor(pageW * 1.41);
+      }
+    }
+
+    const fontSteps = single ? FONT_STEPS_MOBILE : FONT_STEPS_DESKTOP;
+    const fontSize = fontSteps[state.fontStep];
+    const lineHeight = single ? 1.54 : 1.56;
+
+    const padTop = Math.round(shortScreen ? 28 : (single ? 38 : Math.max(42, pageH * 0.08)));
+    const padBottom = Math.round(shortScreen ? 26 : (single ? 36 : Math.max(38, pageH * 0.072)));
+    const padOuter = Math.round(single ? Math.max(20, pageW * 0.075) : Math.max(30, pageW * 0.1));
+    const padInner = Math.round(single ? padOuter : Math.max(34, pageW * 0.11));
+
+    const root = document.documentElement.style;
+    root.setProperty('--page-w', `${pageW}px`);
+    root.setProperty('--page-h', `${pageH}px`);
+    root.setProperty('--font-size', `${fontSize}px`);
+    root.setProperty('--line-height', `${lineHeight}`);
+    root.setProperty('--pad-top', `${padTop}px`);
+    root.setProperty('--pad-bottom', `${padBottom}px`);
+    root.setProperty('--pad-outer', `${padOuter}px`);
+    root.setProperty('--pad-inner', `${padInner}px`);
+    root.setProperty('--board-pad', `${boardPad}px`);
+
+    return {
+      pageW,
+      pageH,
+      single,
+      fontSize,
+      lineHeight,
+      padTop,
+      padBottom,
+      padOuter,
+      padInner,
+      contentW: pageW - padOuter - padInner,
+      // Conservative safety margin (-14px) guarantees zero descender/drop-cap clipping on any viewport or zoom
+      contentH: pageH - padTop - padBottom - 14,
+    };
+  }
+
+  /* ==================== EXACT DOM-MEASURED PAGINATOR ==================== */
+  function createMeasureBox(metrics) {
+    const host = $('measure-host');
+    host.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'page-body story-block';
+    box.style.width = `${metrics.contentW}px`;
+    box.style.fontFamily = 'var(--font-serif)';
+    box.style.fontSize = `${metrics.fontSize}px`;
+    box.style.lineHeight = `${metrics.lineHeight}`;
+    box.style.height = 'auto';
+    box.style.overflow = 'visible';
+    box.style.padding = '0';
+    host.appendChild(box);
+    return box;
+  }
+
+  function makeParagraphEl(runs, opts = {}) {
+    const p = document.createElement('p');
+    p.className = 'story-p';
+    if (opts.dropCap) p.classList.add('drop-cap');
+    if (opts.continued) p.classList.add('continued');
+    if (opts.splitEnd) p.classList.add('split-end');
+    if (opts.partEndMarker) p.classList.add('part-end-marker');
+    p.innerHTML = renderRunsHTML(runs);
+    return p;
+  }
+
+  function makeHeadingEl(section) {
+    const h = document.createElement('h2');
+    h.className = 'chapter-heading';
+    if (section.kind === 'note') h.classList.add('note-heading');
+    h.innerHTML = renderRunsHTML(section.titleRuns);
+    return h;
+  }
+
+  /**
+   * Paginate the entire novel by real DOM measurement.
+   * Ensures NO line is ever clipped, hidden, or scrolled.
+   */
+  function paginateAll(metrics) {
+    const pages = [];
+    const tocMap = {};
+    const box = createMeasureBox(metrics);
+    const maxH = metrics.contentH;
+
+    // Helper: on desktop two-page spread, align recto (right, odd index) when desired
+    const ensureRecto = () => {
+      if (!metrics.single && pages.length % 2 === 0) {
+        pages.push({ type: 'blank', side: 'left', sectionId: null, showNum: false });
+      }
+    };
+
+    // Index 0: Inside Front Cover (desktop only)
+    if (!metrics.single) {
+      pages.push({ type: 'endpaper', side: 'left', showNum: false });
+    }
+
+    // Title Page (recto)
+    pages.push({ type: 'title', side: 'right', showNum: false });
+
+    // Blank verso + Tagline Page (recto)
+    if (!metrics.single) {
+      pages.push({ type: 'blank', showNum: false });
+    }
+    pages.push({ type: 'tagline', showNum: false });
+
+    // Measure how many pages the Table of Contents needs
+    const tocEntries = [];
+    for (const pt of NOVEL_PARTS) {
+      tocEntries.push({ kind: 'part', id: pt.id, label: pt.tocLabel, sub: pt.tocSub });
+      for (const s of pt.sections) {
+        tocEntries.push({ kind: 'section', id: s.id, label: s.title });
+      }
+    }
+
+    const tocPages = [];
+    const tocStartIdx = pages.length;
+    {
+      const tocMeasure = document.createElement('div');
+      tocMeasure.style.width = `${metrics.contentW}px`;
+      tocMeasure.style.fontFamily = 'var(--font-serif)';
+      tocMeasure.style.fontSize = `${metrics.fontSize}px`;
+      tocMeasure.style.lineHeight = `${metrics.lineHeight}`;
+      $('measure-host').innerHTML = '';
+      $('measure-host').appendChild(tocMeasure);
+
+      let curEntries = [];
+      const addTocHeading = () => {
+        const h = document.createElement('div');
+        h.className = 'toc-page-heading';
+        h.textContent = 'Contents';
+        tocMeasure.appendChild(h);
+      };
+      addTocHeading();
+
+      for (const entry of tocEntries) {
+        const row = document.createElement('div');
+        if (entry.kind === 'part') {
+          row.className = 'toc-part-row';
+          row.textContent = entry.sub ? `${entry.label} — ${entry.sub}` : entry.label;
+        } else {
+          row.className = 'toc-entry-row';
+          row.innerHTML = `<span class="toc-entry-title">${escapeHTML(entry.label)}</span><span class="toc-leader"></span><span class="toc-entry-pg">999</span>`;
+        }
+        tocMeasure.appendChild(row);
+        if (tocMeasure.scrollHeight > maxH && curEntries.length > 0) {
+          tocPages.push(curEntries);
+          curEntries = [entry];
+          tocMeasure.innerHTML = '';
+          tocMeasure.appendChild(row);
+        } else {
+          curEntries.push(entry);
+        }
+      }
+      if (curEntries.length) tocPages.push(curEntries);
+    }
+
+    for (let i = 0; i < tocPages.length; i++) {
+      pages.push({
+        type: 'toc',
+        isFirstToc: i === 0,
+        entries: tocPages[i],
+        showNum: false,
+      });
+    }
+    const tocPageIndex = tocStartIdx;
+
+    // Reset measure box for story text
+    const storyBox = createMeasureBox(metrics);
+
+    // Track logical printed page numbers starting from first Part divider = 1 (or first text page = 1)
+    let printedNum = 0;
+
+    for (const part of NOVEL_PARTS) {
+      // Part divider starts on right-hand (recto) page on desktop
+      ensureRecto();
+      tocMap[part.id] = pages.length;
+      pages.push({
+        type: 'part-divider',
+        partId: part.id,
+        drawing: part.drawing,
+        headerRuns: part.headerRuns,
+        runningTitle: part.tocSub ? `${part.tocLabel} — ${part.tocSub}` : part.tocLabel,
+        showNum: false,
+      });
+
+      // First chapter/scene after a part divider starts on a fresh page (recto on desktop? Better: clean next page so no empty waste!)
+      if (!metrics.single) {
+        pages.push({ type: 'blank', showNum: false });
+      }
+
+      for (const section of part.sections) {
+        tocMap[section.id] = pages.length;
+
+        let curItems = [];
+        let firstPageOfSection = true;
+        storyBox.innerHTML = '';
+
+        // Always begin section with its heading
+        const headingEl = makeHeadingEl(section);
+        storyBox.appendChild(headingEl);
+        curItems.push({ kind: 'heading', section });
+
+        const flushPage = () => {
+          printedNum++;
+          pages.push({
+            type: 'story',
+            partId: part.id,
+            partLabel: part.tocSub ? `${part.tocLabel} — ${part.tocSub}` : part.tocLabel,
+            sectionId: section.id,
+            sectionTitle: section.title,
+            items: curItems,
+            firstOfSection: firstPageOfSection,
+            printedNum,
+            showNum: true,
+          });
+          curItems = [];
+          firstPageOfSection = false;
+          storyBox.innerHTML = '';
+        };
+
+        for (let pIdx = 0; pIdx < section.paragraphs.length; pIdx++) {
+          const fullRuns = section.paragraphs[pIdx];
+          const fullText = runsToText(fullRuns);
+          const isDropCap = pIdx === 0 && section.kind === 'section';
+          const isPartEndMarker = part.id === 'part1' && fullText === 'End of Part I';
+
+          let charOffset = 0;
+          let isFirstFrag = true;
+
+          while (charOffset < fullText.length) {
+            const remRuns = sliceRuns(fullRuns, charOffset, fullText.length);
+            const remText = fullText.slice(charOffset);
+            const testOpts = {
+              dropCap: isDropCap && isFirstFrag,
+              continued: !isFirstFrag,
+              partEndMarker: isPartEndMarker && isFirstFrag,
+            };
+            const el = makeParagraphEl(remRuns, testOpts);
+            storyBox.appendChild(el);
+
+            if (storyBox.scrollHeight <= maxH) {
+              curItems.push({
+                kind: 'p',
+                pIdx,
+                charOffset,
+                runs: remRuns,
+                opts: testOpts,
+              });
+              charOffset = fullText.length;
+              break;
+            }
+
+            // Does not fit whole on this page — remove test node
+            storyBox.removeChild(el);
+
+            // Try splitting by word boundaries ONLY if remaining text is long enough (>= 18 words)
+            // or if this page is empty (must make progress!)
+            const breakPts = getWordBreakPoints(remText);
+            const hasContent = curItems.some(it => it.kind === 'p');
+            const minWordsForSplit = hasContent ? 6 : 1;
+
+            let bestSplitIdx = -1;
+            if (breakPts.length >= 2) {
+              let lo = 0;
+              let hi = breakPts.length - 1;
+              while (lo <= hi) {
+                const mid = (lo + hi) >> 1;
+                const bp = breakPts[mid];
+                const candRuns = sliceRuns(fullRuns, charOffset, charOffset + bp.endBefore);
+                const candEl = makeParagraphEl(candRuns, { ...testOpts, splitEnd: true });
+                storyBox.appendChild(candEl);
+                const fits = storyBox.scrollHeight <= maxH;
+                storyBox.removeChild(candEl);
+                if (fits) {
+                  bestSplitIdx = mid;
+                  lo = mid + 1;
+                } else {
+                  hi = mid - 1;
+                }
+              }
+            }
+
+            // Ensure we keep at least a couple words on the first fragment & don't orphan a tiny tail
+            const remainingWords = breakPts.length + 1;
+            if (
+              bestSplitIdx >= 0 &&
+              bestSplitIdx + 1 >= minWordsForSplit &&
+              (remainingWords - (bestSplitIdx + 1) >= 3 || !hasContent)
+            ) {
+              const bp = breakPts[bestSplitIdx];
+              const fragRuns = sliceRuns(fullRuns, charOffset, charOffset + bp.endBefore);
+              const fragOpts = { ...testOpts, splitEnd: true };
+              curItems.push({
+                kind: 'p',
+                pIdx,
+                charOffset,
+                runs: fragRuns,
+                opts: fragOpts,
+              });
+              charOffset += bp.startAfter;
+              isFirstFrag = false;
+              flushPage();
+            } else if (hasContent) {
+              // Move the entire paragraph cleanly to the next page!
+              flushPage();
+            } else {
+              // Edge case: very narrow viewport where single paragraph exceeds whole page height
+              // Force split at the largest fitting word break (or single chunk)
+              if (bestSplitIdx >= 0) {
+                const bp = breakPts[bestSplitIdx];
+                const fragRuns = sliceRuns(fullRuns, charOffset, charOffset + bp.endBefore);
+                curItems.push({
+                  kind: 'p',
+                  pIdx,
+                  charOffset,
+                  runs: fragRuns,
+                  opts: { ...testOpts, splitEnd: true },
+                });
+                charOffset += bp.startAfter;
+                isFirstFrag = false;
+                flushPage();
+              } else {
+                curItems.push({ kind: 'p', pIdx, charOffset, runs: remRuns, opts: testOpts });
+                charOffset = fullText.length;
+                break;
+              }
+            }
+          }
+        }
+
+        if (curItems.length) {
+          flushPage();
+        }
+      }
+    }
+
+    // Back endpaper so desktop ends cleanly facing an endpaper
+    if (!metrics.single) {
+      if (pages.length % 2 === 1) {
+        pages.push({ type: 'blank', showNum: false });
+      }
+      pages.push({ type: 'endpaper', side: 'right', showNum: false });
+    }
+
+    $('measure-host').innerHTML = '';
+
+    state.pages = pages;
+    state.tocMap = tocMap;
+    state.tocPageIndex = tocPageIndex;
+    state.totalPrinted = printedNum;
+  }
+
+  /* ==================== ANCHOR TRACKING (FOR RESIZE / FONT CHANGE) ==================== */
+  function getCurrentAnchor() {
+    if (state.mode !== 'open') return null;
+    const p = state.pages[state.spreadIndex] || state.pages[state.spreadIndex + 1];
+    if (!p) return null;
+    if (p.type === 'story') {
+      const firstP = p.items.find(it => it.kind === 'p');
+      return {
+        type: 'story',
+        sectionId: p.sectionId,
+        pIdx: firstP ? firstP.pIdx : 0,
+        charOffset: firstP ? firstP.charOffset : 0,
+        label: p.sectionTitle,
+      };
+    }
+    if (p.type === 'part-divider') return { type: 'part', partId: p.partId, label: p.runningTitle };
+    if (p.type === 'toc') return { type: 'toc', label: 'Contents' };
+    if (p.type === 'title') return { type: 'title', label: 'Title' };
+    if (p.type === 'tagline') return { type: 'tagline', label: 'Tagline' };
+    // Check partner page on desktop
+    if (!state.singleMode) {
+      const p2 = state.pages[state.spreadIndex + 1];
+      if (p2 && p2.type === 'story') {
+        const firstP = p2.items.find(it => it.kind === 'p');
+        return {
+          type: 'story',
+          sectionId: p2.sectionId,
+          pIdx: firstP ? firstP.pIdx : 0,
+          charOffset: firstP ? firstP.charOffset : 0,
+          label: p2.sectionTitle,
+        };
+      }
+      if (p2 && p2.type === 'part-divider') return { type: 'part', partId: p2.partId, label: p2.runningTitle };
+    }
+    return { type: 'toc', label: 'Contents' };
+  }
+
+  function resolveAnchorToPage(anchor) {
+    if (!anchor) return 0;
+    if (anchor.type === 'title') return state.pages.findIndex(p => p.type === 'title');
+    if (anchor.type === 'tagline') return state.pages.findIndex(p => p.type === 'tagline');
+    if (anchor.type === 'toc') return state.tocPageIndex || 0;
+    if (anchor.type === 'part') return state.tocMap[anchor.partId] ?? 0;
+    if (anchor.type === 'story') {
+      for (let i = 0; i < state.pages.length; i++) {
+        const pg = state.pages[i];
+        if (pg.type === 'story' && pg.sectionId === anchor.sectionId) {
+          for (const it of pg.items) {
+            if (it.kind === 'p') {
+              const len = runsToText(it.runs).length;
+              if (it.pIdx === anchor.pIdx && anchor.charOffset >= it.charOffset && anchor.charOffset < it.charOffset + len) {
+                return i;
+              }
+            }
+          }
+        }
+      }
+      return state.tocMap[anchor.sectionId] ?? 0;
+    }
+    return 0;
+  }
+
+  function normalizeSpread(pageIdx) {
+    const clamped = Math.max(0, Math.min(state.pages.length - 1, pageIdx));
+    if (state.singleMode) return clamped;
+    return clamped - (clamped % 2);
+  }
+
+  /* ==================== PAGE RENDERING ==================== */
+  function renderPageInto(el, pageObj, side) {
+    el.className = `page-surface side-${side}`;
+    el.innerHTML = '';
+    if (!pageObj) {
+      el.classList.add('blank');
+      return;
+    }
+
+    if (pageObj.type === 'endpaper') {
+      el.classList.add('endpaper');
+      return;
+    }
+
+    const inner = document.createElement('div');
+    inner.className = 'page-inner';
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'page-header';
+    header.setAttribute('aria-hidden', 'true');
+    if (pageObj.type === 'story') {
+      header.textContent = side === 'left'
+        ? 'THE ART OF UNFINISHED GOODBYES'
+        : pageObj.sectionTitle;
+    }
+
+    // Body
+    const body = document.createElement('div');
+    body.className = 'page-body';
+
+    if (pageObj.type === 'title') {
+      body.innerHTML = `
+        <div class="special-center">
+          <div class="title-page-title">THE ART OF<br>UNFINISHED<br>GOODBYES</div>
+          <div class="ornament-rule"><span></span><div class="ornament-pearl"></div><span></span></div>
+          <div class="title-page-subtitle">A Novel</div>
+          <div class="title-page-author">Abbu Bhakar Siddik</div>
+        </div>
+      `;
+    } else if (pageObj.type === 'tagline') {
+      body.innerHTML = `
+        <div class="special-center">
+          <div class="tagline-text">&ldquo;Some stories don't end. They simply become memories.&rdquo;</div>
+        </div>
+      `;
+    } else if (pageObj.type === 'part-divider') {
+      const labelHTML = renderRunsHTML(pageObj.headerRuns[0]);
+      const subHTML = pageObj.headerRuns[1] ? renderRunsHTML(pageObj.headerRuns[1]) : '';
+      body.innerHTML = `
+        <div class="special-center">
+          <div class="part-divider-drawing">${DRAWINGS[pageObj.drawing] || ''}</div>
+          <div class="part-divider-label">${subHTML ? labelHTML : ''}</div>
+          <div class="part-divider-title">${subHTML ? subHTML : labelHTML}</div>
+        </div>
+      `;
+    } else if (pageObj.type === 'toc') {
+      const wrap = document.createElement('div');
+      if (pageObj.isFirstToc) {
+        const h = document.createElement('div');
+        h.className = 'toc-page-heading';
+        h.textContent = 'Contents';
+        wrap.appendChild(h);
+      }
+      for (const entry of pageObj.entries) {
+        const targetIdx = state.tocMap[entry.id];
+        const targetPage = state.pages[targetIdx];
+        const dispNum = targetPage && targetPage.printedNum ? targetPage.printedNum : (targetIdx + 1);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.targetId = entry.id;
+        if (entry.kind === 'part') {
+          btn.className = 'toc-part-row';
+          btn.textContent = entry.sub ? `${entry.label} — ${entry.sub}` : entry.label;
+        } else {
+          btn.className = 'toc-entry-row';
+          btn.innerHTML = `<span class="toc-entry-title">${escapeHTML(entry.label)}</span><span class="toc-leader"></span><span class="toc-entry-pg">${dispNum}</span>`;
+        }
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          jumpToId(entry.id);
+        });
+        wrap.appendChild(btn);
+      }
+      body.appendChild(wrap);
+    } else if (pageObj.type === 'story') {
+      body.classList.add('story-block');
+      for (const item of pageObj.items) {
+        if (item.kind === 'heading') {
+          body.appendChild(makeHeadingEl(item.section));
+        } else {
+          body.appendChild(makeParagraphEl(item.runs, item.opts));
+        }
+      }
+    }
+
+    // Footer (page number)
+    const footer = document.createElement('div');
+    footer.className = 'page-footer';
+    footer.setAttribute('aria-hidden', 'true');
+    if (pageObj.showNum && pageObj.printedNum) {
+      footer.textContent = String(pageObj.printedNum);
+    }
+
+    inner.appendChild(header);
+    inner.appendChild(body);
+    inner.appendChild(footer);
+    el.appendChild(inner);
+  }
+
+  function renderSpread() {
+    if (state.singleMode) {
+      renderPageInto($('right-page'), state.pages[state.spreadIndex], 'right');
+    } else {
+      renderPageInto($('left-page'), state.pages[state.spreadIndex], 'left');
+      renderPageInto($('right-page'), state.pages[state.spreadIndex + 1], 'right');
+    }
+    updateUI();
+  }
+
+  function buildDrawerTOC() {
+    const list = $('toc-drawer-list');
+    list.innerHTML = '';
+    const activeId = getActiveSectionId();
+
+    for (const pt of NOVEL_PARTS) {
+      const pBtn = document.createElement('button');
+      pBtn.type = 'button';
+      pBtn.className = 'toc-part-row';
+      pBtn.textContent = pt.tocSub ? `${pt.tocLabel} — ${pt.tocSub}` : pt.tocLabel;
+      pBtn.addEventListener('click', () => {
+        closeDrawer();
+        jumpToId(pt.id);
+      });
+      list.appendChild(pBtn);
+
+      for (const s of pt.sections) {
+        const idx = state.tocMap[s.id];
+        const pg = state.pages[idx];
+        const num = pg && pg.printedNum ? pg.printedNum : '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toc-entry-row' + (s.id === activeId ? ' active' : '');
+        btn.innerHTML = `<span class="toc-entry-title">${escapeHTML(s.title)}</span><span class="toc-leader"></span><span class="toc-entry-pg">${num}</span>`;
+        btn.addEventListener('click', () => {
+          closeDrawer();
+          jumpToId(s.id);
+        });
+        list.appendChild(btn);
+      }
+    }
+  }
+
+  function getActiveSectionId() {
+    const p1 = state.pages[state.spreadIndex];
+    const p2 = !state.singleMode ? state.pages[state.spreadIndex + 1] : null;
+    if (p1 && p1.sectionId) return p1.sectionId;
+    if (p2 && p2.sectionId) return p2.sectionId;
+    return null;
+  }
+
+  function isAnchorOnCurrentSpread(anchor) {
+    if (!anchor || state.mode !== 'open') return false;
+    const idx = resolveAnchorToPage(anchor);
+    if (state.singleMode) return idx === state.spreadIndex;
+    return idx === state.spreadIndex || idx === state.spreadIndex + 1;
+  }
+
+  /* ==================== UI, PROGRESS & STACKS ==================== */
+  function updateUI() {
+    const total = Math.max(1, state.pages.length - 1);
+    const ratio =
+      state.mode === 'closed-front' ? 0 :
+      state.mode === 'closed-back' ? 1 :
+      Math.min(1, Math.max(0, state.spreadIndex / total));
+
+    // Shifting realistic page stacks (2px to 26px)
+    const maxStack = state.singleMode ? 18 : 26;
+    const leftW = Math.round(2 + maxStack * ratio);
+    const rightW = Math.round(2 + maxStack * (1 - ratio));
+    document.documentElement.style.setProperty('--stack-left', `${leftW}px`);
+    document.documentElement.style.setProperty('--stack-right', `${rightW}px`);
+
+    // Progress bar & label
+    const fill = $('progress-fill');
+    const label = $('progress-label');
+    fill.style.width = `${Math.round(ratio * 100)}%`;
+
+    if (state.mode === 'closed-front') {
+      label.textContent = 'Cover';
+    } else if (state.mode === 'closed-back') {
+      label.textContent = 'Back';
+    } else {
+      const pL = state.pages[state.spreadIndex];
+      const pR = !state.singleMode ? state.pages[state.spreadIndex + 1] : null;
+      const nL = pL && pL.printedNum;
+      const nR = pR && pR.printedNum;
+      if (state.singleMode) {
+        if (nL) label.textContent = `${nL} / ${state.totalPrinted}`;
+        else if (pL && pL.type === 'title') label.textContent = 'Title';
+        else if (pL && pL.type === 'tagline') label.textContent = 'Tagline';
+        else if (pL && pL.type === 'toc') label.textContent = 'Contents';
+        else if (pL && pL.type === 'part-divider') label.textContent = pL.runningTitle.split(' ')[0] + ' ' + (pL.runningTitle.split(' ')[1] || '');
+        else label.textContent = '—';
+      } else {
+        if (nL && nR) label.textContent = `${nL}–${nR} / ${state.totalPrinted}`;
+        else if (nL || nR) label.textContent = `${nL || nR} / ${state.totalPrinted}`;
+        else if ((pL && pL.type === 'toc') || (pR && pR.type === 'toc')) label.textContent = 'Contents';
+        else if ((pL && pL.type === 'title') || (pR && pR.type === 'title')) label.textContent = 'Title';
+        else if ((pL && pL.type === 'tagline') || (pR && pR.type === 'tagline')) label.textContent = 'Tagline';
+        else label.textContent = '—';
+      }
+    }
+
+    // Bookmark flags & ribbon state
+    const bmOnSpread = isAnchorOnCurrentSpread(state.bookmark);
+    const bmBtn = $('btn-bookmark');
+    bmBtn.classList.toggle('bookmarked', bmOnSpread);
+    bmBtn.setAttribute('aria-pressed', String(bmOnSpread));
+    $('silk-ribbon').classList.toggle('bookmarked', !!state.bookmark);
+
+    let flagL = false, flagR = false;
+    if (bmOnSpread && state.bookmark) {
+      const bIdx = resolveAnchorToPage(state.bookmark);
+      if (state.singleMode) flagR = true;
+      else if (bIdx === state.spreadIndex) flagL = true;
+      else flagR = true;
+    }
+    $('flag-left').classList.toggle('visible', flagL);
+    $('flag-right').classList.toggle('visible', flagR);
+
+    // Nav buttons
+    $('btn-prev').disabled = state.mode === 'closed-front';
+    $('btn-next').disabled = state.mode === 'closed-back';
+
+    // Book cover state classes
+    const scene = $('book-scene');
+    scene.classList.toggle('state-closed-front', state.mode === 'closed-front');
+    scene.classList.toggle('state-open', state.mode === 'open');
+    scene.classList.toggle('state-closed-back', state.mode === 'closed-back');
+
+    // Font buttons
+    $('btn-font-dec').disabled = state.fontStep <= 0;
+    $('btn-font-inc').disabled = state.fontStep >= 4;
+
+    // Night mode
+    $('btn-night').setAttribute('aria-pressed', String(state.nightMode));
+
+    // Sound icon
+    const anySound = SoundEngine.isPage() || SoundEngine.isOcean();
+    $('btn-sound').setAttribute('aria-pressed', String(anySound));
+    $('sound-icon').innerHTML = anySound
+      ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>`
+      : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>`;
+  }
+
+  /* ==================== REALISTIC PAPER-CURL GEOMETRY ENGINE ==================== */
+  /**
+   * Clip convex polygon against half-plane (q - P) · u <= 0  (keepNegative = true)
+   * or (q - P) · u >= 0 (keepNegative = false).
+   */
+  function clipPoly(poly, Px, Py, ux, uy, keepNegative) {
+    const sign = keepNegative ? -1 : 1;
+    const out = [];
+    const n = poly.length;
+    for (let i = 0; i < n; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % n];
+      const da = ((a.x - Px) * ux + (a.y - Py) * uy) * sign;
+      const db = ((b.x - Px) * ux + (b.y - Py) * uy) * sign;
+      const ina = da >= -1e-6;
+      const inb = db >= -1e-6;
+      if (ina && inb) {
+        out.push(b);
+      } else if (ina && !inb) {
+        const t = da / (da - db);
+        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      } else if (!ina && inb) {
+        const t = da / (da - db);
+        out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+        out.push(b);
+      }
+    }
+    return out;
+  }
+
+  const polyToCSS = (poly, w, h) => {
+    if (poly.length < 3) return 'polygon(0 0, 0 0, 0 0)';
+    return `polygon(${poly.map(p => `${((p.x / w) * 100).toFixed(2)}% ${((p.y / h) * 100).toFixed(2)}%`).join(', ')})`;
+  };
+
+  /** Clamp dragged corner pointer to physical book spine constraints */
+  function clampCurlPoint(rawX, rawY, dir, cornerTop, w, h) {
+    const cx = dir > 0 ? w : 0;
+    const cy = cornerTop ? 0 : h;
+    const hingeX = dir > 0 ? 0 : w;
+    const otherY = cornerTop ? h : 0;
+
+    let x = rawX;
+    let y = rawY;
+
+    // Spine hinge distance at corner Y <= w
+    let dx = x - hingeX;
+    let dy = y - cy;
+    let dist = Math.hypot(dx, dy);
+    if (dist > w) {
+      x = hingeX + (dx / dist) * w;
+      y = cy + (dy / dist) * w;
+    }
+
+    // Opposite spine hinge distance <= diagonal
+    const diag = Math.hypot(w, h);
+    dx = x - hingeX;
+    dy = y - otherY;
+    dist = Math.hypot(dx, dy);
+    if (dist > diag) {
+      x = hingeX + (dx / dist) * diag;
+      y = otherY + (dy / dist) * diag;
+    }
+
+    // Ensure fold line exists cleanly
+    if (dir > 0) x = Math.min(cx - 2, x);
+    else x = Math.max(cx + 2, x);
+
+    return { x, y };
+  }
+
+  let curlSession = null;
+
+  function startCurl(dir, cornerTop, clientX, clientY) {
+    if (state.isAnimating || state.mode !== 'open') return null;
+
+    const step = state.singleMode ? 1 : 2;
+    const nextSpread = state.spreadIndex + dir * step;
+    // Handle closing to front/back cover if at boundaries
+    if (dir < 0 && state.spreadIndex <= 0) return { boundary: 'front' };
+    if (dir > 0 && state.spreadIndex + step >= state.pages.length) return { boundary: 'back' };
+
+    const activeSlot = dir > 0 ? $('slot-right') : (state.singleMode ? $('slot-right') : $('slot-left'));
+    const rect = activeSlot.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+
+    const stage = $('curl-stage');
+    stage.innerHTML = '';
+
+    // 1. Revealed under-page inside peeled triangle
+    const underEl = document.createElement('div');
+    underEl.className = 'curl-under';
+    underEl.style.left = dir > 0 ? (state.singleMode ? '0px' : `${w}px`) : '0px';
+
+    const underPage = document.createElement('div');
+    if (state.singleMode) {
+      renderPageInto(underPage, state.pages[nextSpread], 'right');
+    } else if (dir > 0) {
+      renderPageInto(underPage, state.pages[nextSpread + 1], 'right');
+    } else {
+      renderPageInto(underPage, state.pages[nextSpread], 'left');
+    }
+    underEl.appendChild(underPage);
+
+    const underShadow = document.createElement('div');
+    underShadow.className = 'curl-under-shadow';
+    underEl.appendChild(underShadow);
+
+    // 2. Fold crease shadow on flat remaining front sheet
+    const frontShadow = document.createElement('div');
+    frontShadow.className = 'curl-front-shadow';
+    frontShadow.style.left = underEl.style.left;
+
+    // 3. Curled backside leaf (live HTML content of the reverse side of the sheet!)
+    const backClip = document.createElement('div');
+    backClip.className = 'curl-back-clip';
+    backClip.style.left = underEl.style.left;
+
+    const backPage = document.createElement('div');
+    if (state.singleMode) {
+      // Single-page phone: subtle reverse cream sheet with faint mirrored ink ghost
+      backPage.className = `page-surface side-${dir > 0 ? 'left' : 'right'}`;
+      backPage.style.background = 'linear-gradient(120deg, var(--paper-edge) 0%, var(--paper-base) 65%, var(--paper-deep) 100%)';
+      const ghost = document.createElement('div');
+      ghost.style.cssText = 'position:absolute;inset:0;opacity:0.11;transform:scaleX(-1);pointer-events:none;overflow:hidden;';
+      const innerClone = activeSlot.querySelector('.page-surface').cloneNode(true);
+      ghost.appendChild(innerClone);
+      backPage.appendChild(ghost);
+    } else if (dir > 0) {
+      renderPageInto(backPage, state.pages[nextSpread], 'left');
+    } else {
+      renderPageInto(backPage, state.pages[nextSpread + 1], 'right');
+    }
+    backClip.appendChild(backPage);
+
+    const backShadow = document.createElement('div');
+    backShadow.className = 'curl-back-shadow';
+    backClip.appendChild(backShadow);
+
+    stage.appendChild(frontShadow);
+    stage.appendChild(underEl);
+    stage.appendChild(backClip);
+
+    state.curlActive = true;
+    curlSession = {
+      dir,
+      cornerTop,
+      nextSpread,
+      rect,
+      w,
+      h,
+      underEl,
+      underShadow,
+      frontShadow,
+      backClip,
+      backShadow,
+      lastPt: { x: dir > 0 ? w - 4 : 4, y: cornerTop ? 4 : h - 4 },
+      startX: clientX,
+      startTime: performance.now(),
+      lastMoveX: clientX,
+      lastMoveTime: performance.now(),
+      velX: 0,
+    };
+
+    return curlSession;
+  }
+
+  function updateCurl(rawX, rawY) {
+    if (!curlSession) return;
+    const s = curlSession;
+    const { dir, cornerTop, w, h } = s;
+
+    const M = clampCurlPoint(rawX, rawY, dir, cornerTop, w, h);
+    s.lastPt = M;
+
+    const C = { x: dir > 0 ? w : 0, y: cornerTop ? 0 : h };
+    const Px = (C.x + M.x) * 0.5;
+    const Py = (C.y + M.y) * 0.5;
+
+    let nx = C.x - M.x;
+    let ny = C.y - M.y;
+    const nLen = Math.hypot(nx, ny);
+    if (nLen < 1) return;
+    const ux = nx / nLen;
+    const uy = ny / nLen;
+
+    const pageRect = [
+      { x: 0, y: 0 },
+      { x: w, y: 0 },
+      { x: w, y: h },
+      { x: 0, y: h },
+    ];
+
+    // Peeled triangle (corner side where next page shows through)
+    const peeled = clipPoly(pageRect, Px, Py, ux, uy, false);
+    const flat = clipPoly(pageRect, Px, Py, ux, uy, true);
+
+    // Clip revealed under-page to peeled triangle
+    s.underEl.style.clipPath = polyToCSS(peeled, w, h);
+
+    // Reflect function across perpendicular bisector line (P, u)
+    const reflect = (x, y) => {
+      const d = (x - Px) * ux + (y - Py) * uy;
+      return { x: x - 2 * d * ux, y: y - 2 * d * uy };
+    };
+
+    // Exact 2D orientation-preserving matrix mapping backside coords (w - xb, yb) onto reflected peeled polygon
+    const r0 = reflect(w, 0);
+    const rx = reflect(w - 1, 0);
+    const ry = reflect(w, 1);
+    const a = rx.x - r0.x;
+    const b = rx.y - r0.y;
+    const c = ry.x - r0.x;
+    const d = ry.y - r0.y;
+
+    // Backside clip polygon in backside local space (xb = w - x, yb = y)
+    const backPolyLocal = peeled.map(p => ({ x: w - p.x, y: p.y }));
+    s.backClip.style.clipPath = polyToCSS(backPolyLocal, w, h);
+    s.backClip.style.transform = `matrix(${a.toFixed(5)}, ${b.toFixed(5)}, ${c.toFixed(5)}, ${d.toFixed(5)}, ${r0.x.toFixed(2)}, ${r0.y.toFixed(2)})`;
+
+    // Fold progress for realistic dynamic shading
+    const progress = Math.max(0, Math.min(1, dir > 0 ? (w - M.x) / (2 * w) : (M.x + w) / (2 * w)));
+    const shadowAlpha = Math.sin(Math.PI * Math.min(1, progress * 1.05)) * 0.44;
+    const angleDeg = (Math.atan2(uy, ux) * 180) / Math.PI;
+    const projLen = (p) => (p.x - Px) * ux + (p.y - Py) * uy;
+    const maxPeeledDist = Math.max(12, ...peeled.map(projLen));
+
+    // Shadow cast onto the uncovered page beneath, trailing away from the fold line
+    const gradUnderAngle = angleDeg + 90;
+    const foldPosU = (() => {
+      // Estimate percent offset of fold line along gradient axis
+      const cx = w * 0.5, cy = h * 0.5;
+      const distCenter = (cx - Px) * ux + (cy - Py) * uy;
+      return 50 - (distCenter / Math.hypot(w, h)) * 100;
+    })();
+    s.underShadow.style.background = `linear-gradient(${gradUnderAngle.toFixed(1)}deg, rgba(12, 7, 2, ${shadowAlpha.toFixed(3)}) ${Math.max(0, foldPosU - 2).toFixed(1)}%, rgba(12, 7, 2, ${(shadowAlpha * 0.35).toFixed(3)}) ${(foldPosU + 8).toFixed(1)}%, transparent ${(foldPosU + 22).toFixed(1)}%)`;
+
+    // Subtle shading + specular highlight crest on the turning backside sheet
+    const backGradAngle = (Math.atan2(-uy, -ux) * 180) / Math.PI + 90;
+    s.backShadow.style.background = `linear-gradient(${backGradAngle.toFixed(1)}deg,
+      rgba(20, 12, 4, ${(shadowAlpha * 0.65).toFixed(3)}) 0%,
+      rgba(255, 250, 238, ${(shadowAlpha * 0.38).toFixed(3)}) 10%,
+      rgba(20, 12, 4, ${(shadowAlpha * 0.14).toFixed(3)}) 34%,
+      rgba(20, 12, 4, 0) 68%)`;
+
+    // Subtle crease shadow right before the bend on the resting flat sheet
+    s.frontShadow.style.clipPath = polyToCSS(flat, w, h);
+    s.frontShadow.style.background = `linear-gradient(${(gradUnderAngle + 180).toFixed(1)}deg, rgba(15, 9, 3, ${(shadowAlpha * 0.32).toFixed(3)}) 0%, transparent 18%)`;
+  }
+
+  function animateCurlTo(complete, onDone) {
+    if (!curlSession) return;
+    const s = curlSession;
+    state.isAnimating = true;
+    const { dir, cornerTop, w, h } = s;
+    const fromX = s.lastPt.x;
+    const fromY = s.lastPt.y;
+    const targetX = complete ? (dir > 0 ? -w : w * 2) : (dir > 0 ? w - 1 : 1);
+    const targetY = cornerTop ? 0 : h;
+    const liftArc = complete ? (cornerTop ? h * 0.12 : -h * 0.14) : 0;
+    const dur = complete ? 540 : 320;
+    const t0 = performance.now();
+
+    if (complete) SoundEngine.playPageTurn(dir);
+
+    const frame = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      // Smooth ease-out cubic
+      const e = 1 - Math.pow(1 - p, 3);
+      const x = fromX + (targetX - fromX) * e;
+      const y = fromY + (targetY - fromY) * e + Math.sin(Math.PI * p) * liftArc;
+      updateCurl(x, y);
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        $('curl-stage').innerHTML = '';
+        const nextSpread = s.nextSpread;
+        curlSession = null;
+        state.curlActive = false;
+        state.isAnimating = false;
+        if (complete) {
+          state.spreadIndex = normalizeSpread(nextSpread);
+          renderSpread();
+          savePrefs({ lastAnchor: getCurrentAnchor() });
+        }
+        if (onDone) onDone();
+      }
+    };
+    requestAnimationFrame(frame);
+  }
+
+  /** Programmatic smooth animated page turn (arrows, click, swipe) */
+  function turnPage(dir) {
+    if (state.isAnimating) return;
+
+    if (state.mode === 'closed-front') {
+      if (dir > 0) openBook();
+      return;
+    }
+    if (state.mode === 'closed-back') {
+      if (dir < 0) reopenFromBack();
+      return;
+    }
+
+    const step = state.singleMode ? 1 : 2;
+    if (dir < 0 && state.spreadIndex <= 0) {
+      closeToFront();
+      return;
+    }
+    if (dir > 0 && state.spreadIndex + step >= state.pages.length) {
+      closeToBack();
+      return;
+    }
+
+    const session = startCurl(dir, false, 0, 0);
+    if (!session || session.boundary) return;
+
+    state.isAnimating = true;
+    const { w, h } = session;
+    const dur = 620;
+    const t0 = performance.now();
+    SoundEngine.playPageTurn(dir);
+
+    const frame = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const x = dir > 0
+        ? (w - 4) + (-w - (w - 4)) * e
+        : 4 + (w * 2 - 4) * e;
+      const y = h - 4 - Math.sin(Math.PI * p) * (h * 0.16);
+      updateCurl(x, y);
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        $('curl-stage').innerHTML = '';
+        const nextSpread = session.nextSpread;
+        curlSession = null;
+        state.curlActive = false;
+        state.isAnimating = false;
+        state.spreadIndex = normalizeSpread(nextSpread);
+        renderSpread();
+        savePrefs({ lastAnchor: getCurrentAnchor() });
+      }
+    };
+    requestAnimationFrame(frame);
+  }
+
+  /* ==================== COVER OPEN / CLOSE TRANSITIONS ==================== */
+  function openBook(toSpreadIdx = 0) {
+    if (state.mode === 'open' && !toSpreadIdx) return;
+    state.spreadIndex = normalizeSpread(toSpreadIdx);
+    renderSpread();
+    state.mode = 'open';
+    SoundEngine.playPageTurn(1);
+    updateUI();
+  }
+
+  function closeToFront() {
+    state.mode = 'closed-front';
+    SoundEngine.playPageTurn(-1);
+    updateUI();
+  }
+
+  function closeToBack() {
+    state.mode = 'closed-back';
+    SoundEngine.playPageTurn(1);
+    updateUI();
+  }
+
+  function reopenFromBack() {
+    state.spreadIndex = normalizeSpread(state.pages.length - 1);
+    renderSpread();
+    state.mode = 'open';
+    SoundEngine.playPageTurn(-1);
+    updateUI();
+  }
+
+  function jumpToId(id) {
+    const idx = state.tocMap[id];
+    if (typeof idx !== 'number') return;
+    jumpToPage(idx);
+  }
+
+  function jumpToPage(pageIdx) {
+    const target = normalizeSpread(pageIdx);
+    if (state.mode !== 'open') {
+      openBook(target);
+      return;
+    }
+    if (target === state.spreadIndex) return;
+    // Direct smooth transition for far jumps, animated curl for adjacent turns
+    const step = state.singleMode ? 1 : 2;
+    if (Math.abs(target - state.spreadIndex) === step) {
+      turnPage(target > state.spreadIndex ? 1 : -1);
+    } else {
+      SoundEngine.playPageTurn(target > state.spreadIndex ? 1 : -1);
+      state.spreadIndex = target;
+      renderSpread();
+      savePrefs({ lastAnchor: getCurrentAnchor() });
+    }
+  }
+
+  /* ==================== POINTER DRAG / CORNER CURL / SWIPE ==================== */
+  let pointerState = null;
+
+  function attachPointerHandlers(zoneEl, dir) {
+    zoneEl.addEventListener('pointerdown', (e) => {
+      if (state.mode !== 'open' || state.isAnimating) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+      const rect = zoneEl.getBoundingClientRect();
+      const relY = e.clientY - rect.top;
+      const cornerTop = relY < rect.height * 0.46;
+
+      pointerState = {
+        dir,
+        cornerTop,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        moved: false,
+        session: null,
+      };
+      try { zoneEl.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    zoneEl.addEventListener('pointermove', (e) => {
+      // Subtle hover corner lift on desktop
+      if (!pointerState && e.pointerType === 'mouse' && state.mode === 'open') {
+        const rect = zoneEl.getBoundingClientRect();
+        const nearBottom = rect.bottom - e.clientY < 90;
+        const nearOuter = dir > 0 ? rect.right - e.clientX < 90 : e.clientX - rect.left < 90;
+        const canTurn = dir > 0
+          ? state.spreadIndex + (state.singleMode ? 1 : 2) < state.pages.length
+          : state.spreadIndex > 0;
+        $(dir > 0 ? 'peel-right' : 'peel-left').classList.toggle('show', nearBottom && nearOuter && canTurn);
+        return;
+      }
+
+      if (!pointerState || e.pointerId !== pointerState.pointerId) return;
+      const dx = e.clientX - pointerState.startX;
+      const dy = e.clientY - pointerState.startY;
+      const draggedInDir = pointerState.dir > 0 ? dx < -8 : dx > 8;
+
+      if (!pointerState.moved && draggedInDir && Math.abs(dx) > Math.abs(dy) * 0.7) {
+        pointerState.moved = true;
+        $('peel-left').classList.remove('show');
+        $('peel-right').classList.remove('show');
+        const sess = startCurl(pointerState.dir, pointerState.cornerTop, e.clientX, e.clientY);
+        if (!sess || sess.boundary) {
+          pointerState.session = sess;
+        } else {
+          pointerState.session = sess;
+        }
+      }
+
+      if (pointerState.moved && pointerState.session && !pointerState.session.boundary) {
+        const s = pointerState.session;
+        const now = performance.now();
+        const dt = Math.max(1, now - s.lastMoveTime);
+        s.velX = (e.clientX - s.lastMoveX) / dt;
+        s.lastMoveX = e.clientX;
+        s.lastMoveTime = now;
+        updateCurl(e.clientX - s.rect.left, e.clientY - s.rect.top);
+      }
+    });
+
+    const endPointer = (e) => {
+      if (!pointerState || e.pointerId !== pointerState.pointerId) return;
+      const ps = pointerState;
+      pointerState = null;
+
+      if (!ps.moved) {
+        // Simple click/tap turns page smoothly!
+        const sel = window.getSelection();
+        if (sel && sel.toString().length > 0) return;
+        turnPage(ps.dir);
+        return;
+      }
+
+      if (ps.session && ps.session.boundary) {
+        if (ps.session.boundary === 'front') closeToFront();
+        else closeToBack();
+        return;
+      }
+
+      if (ps.session) {
+        const s = ps.session;
+        const frac = s.dir > 0 ? (s.w - s.lastPt.x) / s.w : s.lastPt.x / s.w;
+        const flick = s.dir > 0 ? s.velX < -0.35 : s.velX > 0.35;
+        animateCurlTo(frac > 0.28 || flick);
+      }
+    };
+
+    zoneEl.addEventListener('pointerup', endPointer);
+    zoneEl.addEventListener('pointercancel', endPointer);
+    zoneEl.addEventListener('pointerleave', () => {
+      $(dir > 0 ? 'peel-right' : 'peel-left').classList.remove('show');
+    });
+  }
+
+  attachPointerHandlers($('zone-left'), -1);
+  attachPointerHandlers($('zone-right'), 1);
+
+  /* ==================== DRAWER & CONTROLS ==================== */
+  const openDrawer = () => {
+    buildDrawerTOC();
+    $('drawer-backdrop').classList.add('open');
+    $('toc-drawer').classList.add('open');
+  };
+  const closeDrawer = () => {
+    $('drawer-backdrop').classList.remove('open');
+    $('toc-drawer').classList.remove('open');
+  };
+
+  $('front-cover').addEventListener('click', () => openBook(0));
+  $('front-cover').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(0); }
+  });
+  $('back-cover').addEventListener('click', reopenFromBack);
+  $('back-cover').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reopenFromBack(); }
+  });
+
+  $('btn-prev').addEventListener('click', () => turnPage(-1));
+  $('btn-next').addEventListener('click', () => turnPage(1));
+  $('btn-contents').addEventListener('click', openDrawer);
+  $('toc-close').addEventListener('click', closeDrawer);
+  $('drawer-backdrop').addEventListener('click', closeDrawer);
+
+  $('quick-cover').addEventListener('click', () => { closeDrawer(); closeToFront(); });
+  $('quick-toc').addEventListener('click', () => { closeDrawer(); jumpToPage(state.tocPageIndex); });
+  $('quick-back').addEventListener('click', () => { closeDrawer(); closeToBack(); });
+
+  // Bookmark toggle
+  $('btn-bookmark').addEventListener('click', () => {
+    if (state.mode !== 'open') {
+      if (state.bookmark) {
+        openBook(resolveAnchorToPage(state.bookmark));
+      }
+      return;
+    }
+    if (isAnchorOnCurrentSpread(state.bookmark)) {
+      state.bookmark = null;
+      savePrefs({ bookmark: null });
+    } else {
+      state.bookmark = getCurrentAnchor();
+      savePrefs({ bookmark: state.bookmark });
+    }
+    updateUI();
+  });
+
+  // Font size adjustment with live anchor-preserving re-pagination
+  function applyRepagination(anchor) {
+    const metrics = computeMetrics();
+    paginateAll(metrics);
+    state.spreadIndex = normalizeSpread(resolveAnchorToPage(anchor));
+    renderSpread();
+  }
+
+  $('btn-font-dec').addEventListener('click', () => {
+    if (state.fontStep <= 0) return;
+    const anchor = getCurrentAnchor();
+    state.fontStep--;
+    savePrefs({ fontStep: state.fontStep });
+    applyRepagination(anchor);
+  });
+
+  $('btn-font-inc').addEventListener('click', () => {
+    if (state.fontStep >= 4) return;
+    const anchor = getCurrentAnchor();
+    state.fontStep++;
+    savePrefs({ fontStep: state.fontStep });
+    applyRepagination(anchor);
+  });
+
+  // Night reading mode
+  $('btn-night').addEventListener('click', () => {
+    state.nightMode = !state.nightMode;
+    document.body.classList.toggle('night-mode', state.nightMode);
+    savePrefs({ nightMode: state.nightMode });
+    updateUI();
+  });
+
+  // Sound popover (both sounds OFF by default)
+  const soundPop = $('sound-popover');
+  $('btn-sound').addEventListener('click', (e) => {
+    e.stopPropagation();
+    soundPop.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (!soundPop.contains(e.target) && e.target !== $('btn-sound')) {
+      soundPop.classList.remove('open');
+    }
+  });
+  $('toggle-page-sound').addEventListener('click', function () {
+    const next = !SoundEngine.isPage();
+    SoundEngine.setPage(next);
+    this.setAttribute('aria-checked', String(next));
+    if (next) SoundEngine.playPageTurn(1);
+    updateUI();
+  });
+  $('toggle-ocean-sound').addEventListener('click', function () {
+    const next = !SoundEngine.isOcean();
+    SoundEngine.setOcean(next);
+    this.setAttribute('aria-checked', String(next));
+    updateUI();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDrawer();
+      soundPop.classList.remove('open');
+      return;
+    }
+    if ($('toc-drawer').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && document.activeElement === document.body)) {
+      e.preventDefault();
+      turnPage(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      turnPage(-1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      closeToFront();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      closeToBack();
+    }
+  });
+
+  // Debounced responsive re-pagination preserving exact reading spot
+  let resizeTimer = null;
+  const scheduleRepaginate = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const anchor = getCurrentAnchor();
+      applyRepagination(anchor);
+    }, 180);
+  };
+  window.addEventListener('resize', scheduleRepaginate);
+  window.addEventListener('orientationchange', scheduleRepaginate);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleRepaginate);
+  }
+
+  /* ==================== BOOKMARK RESUME TOAST ==================== */
+  if (state.bookmark) {
+    const toast = $('bookmark-toast');
+    const lbl = state.bookmark.label ? `Bookmark · ${state.bookmark.label}` : 'Bookmark';
+    $('bookmark-toast-text').textContent = lbl;
+    toast.classList.add('visible');
+    $('bookmark-jump-btn').addEventListener('click', () => {
+      toast.classList.remove('visible');
+      openBook(resolveAnchorToPage(state.bookmark));
+    });
+    $('bookmark-dismiss-btn').addEventListener('click', () => {
+      toast.classList.remove('visible');
+    });
+  }
+
+  /* ==================== INITIALIZE ==================== */
+  const metrics = computeMetrics();
+  paginateAll(metrics);
+  renderSpread();
+
+  // Expose minimal read-only verification hook for automated fidelity checks
+  window.__NOVEL_VERIFY__ = {
+    getParts: () => NOVEL_PARTS,
+    getPageCount: () => state.pages.length,
+    getPrintedCount: () => state.totalPrinted,
+    getPagesSummary: () => state.pages.map((p, i) => ({
+      i, type: p.type, sectionId: p.sectionId || null, printedNum: p.printedNum || null
+    })),
+    reconstructAllText: () => {
+      const out = [];
+      const openPara = new Map();
+      for (const pg of state.pages) {
+        if (pg.type === 'part-divider') {
+          for (const hr of pg.headerRuns) out.push(runsToText(hr));
+        } else if (pg.type === 'story') {
+          for (const it of pg.items) {
+            if (it.kind === 'heading') {
+              out.push(runsToText(it.section.titleRuns));
+            } else {
+              const key = `${pg.sectionId}:${it.pIdx}`;
+              const txt = runsToText(it.runs);
+              if (it.charOffset === 0) {
+                openPara.set(key, out.length);
+                out.push(txt);
+              } else {
+                const idx = openPara.get(key);
+                out[idx] = out[idx] + ' ' + txt;
+              }
+            }
+          }
+        }
+      }
+      return out;
+    },
+    jumpToPage: (i) => jumpToPage(i),
+    openBook: () => openBook(0),
+    closeToFront,
+    closeToBack,
+  };
+})();
+</script>
+</body>
+</html>
